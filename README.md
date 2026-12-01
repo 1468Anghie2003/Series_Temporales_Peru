@@ -5,9 +5,19 @@ Proyecto individual de Angela Luz Mamani Castro para Minería de Datos DAT253, C
 ## Enlaces
 
 - Repositorio: https://github.com/1468Anghie2003/Series_Temporales_Peru
-- Dashboard web previsto: https://1468Anghie2003.github.io/Series_Temporales_Peru/
+- Dashboard web: https://1468Anghie2003.github.io/Series_Temporales_Peru/
 
-La dirección web funcionará después de subir el proyecto y activar GitHub Pages mediante GitHub Actions. Esta preparación no publica archivos ni activa el servicio.
+El dashboard se publica mediante GitHub Pages y el flujo de GitHub Actions incluido en el repositorio.
+
+## Informe y descargas
+
+- [Informe completo en PDF](09_Informe/Informe_Series_Temporales_Peru_Angela_Mamani.pdf)
+- [Informe editable en Word](09_Informe/Informe_Series_Temporales_Peru_Angela_Mamani.docx)
+- [Dataset unificado completo, CSV comprimido](docs/assets/descargas/Dataset_Completo_Peru.csv.gz)
+- [Entradas y resultados para reproducir el análisis](docs/assets/descargas/Entradas_Analisis.zip)
+- [Bitácora maestra Excel](docs/assets/descargas/Bitacora_Maestra.xlsx)
+
+Descomprimir Entradas_Analisis.zip en la raíz del proyecto antes de ejecutar el código R. El archivo conserva las rutas 01_Datos y 04_Resultados. El CSV unificado comprimido contiene todos los registros del dataset de entrega.
 
 ## Objetivo
 
