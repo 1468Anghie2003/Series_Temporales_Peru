@@ -1,0 +1,13 @@
+* text=auto
+*.R text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.bat text eol=crlf
+*.png binary
+*.woff2 binary
+*.ttf binary
+*.docx binary
+*.xlsx binary
+*.gz binary
+*.zip binary

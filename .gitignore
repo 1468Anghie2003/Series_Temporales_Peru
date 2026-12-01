@@ -1,0 +1,27 @@
+# Datos y ejecutables grandes; copias comprimidas publicables en docs
+Herramientas/
+.exe
+01_Datos/
+04_Resultados/
+06_Bitacoras/
+07_Entrega/
+08_Pruebas/Perfil_Pruebas/
+08_Pruebas/sin_red/
+09_Informe/QA/
+*.log
+*.pid
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+~$*
+*.tmp
+*.rar
+*.zip
+!docs/assets/descargas/*.zip
+!docs/assets/descargas/*.gz
+!docs/assets/descargas/*.xlsx
+__pycache__/
+08_Pruebas/Perfil_*/
+
+10_Entrega_Docente/
