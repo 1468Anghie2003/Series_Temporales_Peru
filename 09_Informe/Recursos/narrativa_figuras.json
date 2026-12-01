@@ -1,0 +1,452 @@
+{
+  "F01-01": {
+    "metodo": "Se agrupan todas las filas del histórico por ubicación y se cuenta cada clave ciudad y hora. El eje horizontal identifica las seis referencias y la altura expresa registros horarios, sin aplicar muestreo ni ponderaciones.",
+    "lectura": "Las seis barras alcanzan 104.256 horas. Su igualdad demuestra que el período descargado es común y que ninguna ciudad aporta más horas al análisis. El total de 625.536 resulta de multiplicar seis referencias por 104.256 instantes.",
+    "alcance": "Esta igualdad verifica cobertura estructural; no significa que las ciudades tengan el mismo clima ni que las celdas ERA5 representen estaciones meteorológicas. La comparación regional conserva una unidad temporal común."
+  },
+  "F01-02": {
+    "metodo": "Para cada ubicación se obtiene el primer y el último instante del archivo consolidado. El segmento une ambos límites sobre un calendario continuo; cada color permite seguir una referencia.",
+    "lectura": "Los seis segmentos comienzan el 1 de enero de 2015 y terminan el 22 de noviembre de 2026. El proyecto dispone de más de once años completos y un último año parcial, superando el mínimo de tres años solicitado.",
+    "alcance": "Un segmento extenso no prueba ausencia de huecos internos: esa propiedad se verifica en F02. Los días posteriores pertenecen a consultas operativas o previsiones y no amplían artificialmente el histórico ERA5."
+  },
+  "F01-03": {
+    "metodo": "Se cuentan las celdas no ausentes de las cinco variables meteorológicas originales. Cada columna corresponde a una variable y la altura representa valores disponibles antes de transformaciones.",
+    "lectura": "Temperatura, humedad relativa, precipitación, presión reducida al nivel del mar y viento poseen 625.536 valores cada una. En este corte no aparece una variable con menor disponibilidad que las restantes.",
+    "alcance": "La presencia de un número no garantiza su validez física. Los rangos, duplicados y continuidad se auditan después; no se imputa por costumbre ni se considera completa una fuente solo porque el servidor devuelve un archivo."
+  },
+  "F01-04": {
+    "metodo": "Se contrastan volúmenes de entradas con distinta frecuencia: histórico horario, índice oceánico mensual y snapshot operativo horario. El eje vertical cuenta filas y conserva la identidad de cada fuente.",
+    "lectura": "El histórico domina el volumen y el índice mensual aparece pequeño en la misma escala. Esa diferencia es consecuencia de las frecuencias y coberturas, no de que NOAA aporte información de menor calidad.",
+    "alcance": "No corresponde repetir 948 meses como si fueran cientos de miles de observaciones independientes. Para estudiar asociaciones se agregan las variables climáticas al mes; para entregar el dataset se utiliza una unión con tipo_registro y frecuencia."
+  },
+  "F01-05": {
+    "metodo": "Se extrae el año de cada hora y se cuentan registros anuales del histórico completo. La operación utiliza la fecha local de Perú, evitando desplazar horas hacia otro día por una conversión UTC implícita.",
+    "lectura": "Los años completos no bisiestos aportan 52.560 horas entre las seis ubicaciones; los bisiestos, 52.704. La barra de 2026 es menor porque termina el 22 de noviembre y contiene 46.944 horas.",
+    "alcance": "La menor barra final no indica una caída de observaciones causada por un fenómeno climático. Es una ventana truncada por la disponibilidad al descargar; las comparaciones de totales deben usar períodos equivalentes."
+  },
+  "F01-06": {
+    "metodo": "Se selecciona únicamente la primera semana del histórico para visualizar su regularidad por día y hora. Este recorte es una vista de control; el procesamiento y el modelado utilizan el archivo íntegro.",
+    "lectura": "La grilla cubre las veinticuatro posiciones horarias de los siete días. Su continuidad facilita detectar visualmente una columna o un día vacío antes de examinar toda la secuencia con controles programáticos.",
+    "alcance": "Una semana regular no demuestra que todos los años estén completos. La prueba global calcula diferencias de 3.600 segundos por ubicación; esta figura ilustra cómo está organizada una observación temporal."
+  },
+  "F01-07": {
+    "metodo": "Se representan las coordenadas de Tumbes, Piura, Chiclayo, Trujillo, Lima y Cajamarca. La longitud y la latitud sitúan referencias costeras y una referencia andina sin interpolar superficies meteorológicas.",
+    "lectura": "Cinco puntos permiten recorrer la costa norte y central, mientras Cajamarca introduce un contraste de sierra. El diseño permite comparar estacionalidad y frecuencia de lluvia en contextos geográficos distintos.",
+    "alcance": "Seis referencias no cubren todas las ciudades ni cuencas del Perú. Un valor asociado a un punto de consulta es representativo de una celda de reanálisis y no describe automáticamente un barrio o toda una región administrativa."
+  },
+  "F01-08": {
+    "metodo": "El contrato enumera cinco variables numéricas que deben estar presentes y sus unidades. La figura resume el esquema esperado; las unidades se conservan en el diccionario y en las solicitudes a la fuente.",
+    "lectura": "La temperatura se expresa en grados Celsius, la humedad en porcentaje, la lluvia en milímetros, la presión en hPa y el viento en km/h. El conjunto cubre estados meteorológicos complementarios con la misma frecuencia horaria.",
+    "alcance": "La presión altimétrica de un METAR no es la misma variable que pressure_msl de ERA5. Ambas conservan campos separados para evitar una unión físicamente incorrecta durante la actualización."
+  },
+  "F01-09": {
+    "metodo": "Se grafica la anomalía mensual de la temperatura superficial del mar en Niño 1+2. El archivo conserva el calendario desde 1948 y transforma el código de ausencia de la fuente en un valor faltante explícito.",
+    "lectura": "El calendario contiene 948 meses hasta diciembre de 2026, de los cuales 946 están publicados en el archivo consultado. El último dato disponible corresponde a octubre de 2026; noviembre y diciembre no se presentan como observaciones.",
+    "alcance": "Esta serie es Niño 1+2 de NOAA con la referencia declarada por la fuente, no ONI ni ICEN. Los meses no publicados no se completan mediante cero o arrastre del último valor."
+  },
+  "F01-10": {
+    "metodo": "Se obtiene el tamaño en bytes de cada archivo de entrada y se convierte a una escala legible. Las barras describen costo de almacenamiento y lectura, manteniendo el nombre del recurso.",
+    "lectura": "El histórico horario consolidado ocupa 65.763.261 bytes. Las entradas individuales y sus copias son artefactos diferentes del mismo histórico: su existencia no multiplica el número de observaciones analíticas.",
+    "alcance": "El volumen en disco no es una medida de exactitud estadística. Este inventario sirve para planificar memoria, conservar originales y evitar subir archivos mayores al límite de GitHub sin compresión."
+  },
+  "F02-01": {
+    "metodo": "Para cada variable se calcula la suma de valores NA del histórico original. Se muestran los conteos antes de cualquier regla física, por lo que la figura deja visible si una imputación sería necesaria.",
+    "lectura": "Las cinco variables presentan cero ausentes en el archivo descargado. Por ello no se aplican medias, interpolación ni eliminación de filas para completar valores que ya existen.",
+    "alcance": "Un cero en esta auditoría describe el corte analizado; una actualización futura debe volver a ejecutar la comprobación. Los campos vacíos por incompatibilidad de frecuencias en el dataset unificado son otro tipo de ausencia."
+  },
+  "F02-02": {
+    "metodo": "Se ordenan las horas por ubicación y se resta cada instante al anterior. Se cuentan diferencias distintas de 3.600 segundos, excluyendo el primer elemento que no tiene predecesor.",
+    "lectura": "Las seis ubicaciones presentan cero saltos. Esta evidencia complementa la cobertura de F01 y permite tratar cada serie como una secuencia horaria regular antes de agregarla por fecha.",
+    "alcance": "El sistema usa America/Lima para interpretar las cadenas sin zona. Interpretarlas como UTC y luego restar cinco horas rompería la asignación del primer y último día aunque los textos originales fueran correctos."
+  },
+  "F02-03": {
+    "metodo": "Se evalúa la clave compuesta ubicación y fecha_hora_peru. Dos ciudades en la misma hora son observaciones diferentes; dos filas de una misma ciudad y hora constituyen una duplicación de la clave.",
+    "lectura": "No se detectan duplicados en ninguna ubicación. La rama de eliminación de duplicados exactos queda definida en el código, pero no se activa en este histórico porque su conteo es cero.",
+    "alcance": "No debe afirmarse que se borraron filas o se mejoró el dataset mediante deduplicación si la evidencia indica que no existían repeticiones. La regla es preventiva y queda registrada con su resultado real."
+  },
+  "F02-04": {
+    "metodo": "Se cuentan las horas de cada fecha por ubicación y se identifican los días con exactamente veinticuatro registros. La validez de temperatura y lluvia exige además ausencia de NA en su propia variable.",
+    "lectura": "Se obtienen 26.064 días-ubicación válidos, equivalentes a 4.344 por referencia. La multiplicación de esos días por veinticuatro reproduce las 625.536 horas originales.",
+    "alcance": "Si una descarga futura deja veintitrés horas, el acumulado diario de lluvia no se supone completo ni se rellena automáticamente con cero. El criterio evita confundir lluvia no observada con ausencia de precipitación."
+  },
+  "F02-05": {
+    "metodo": "Se resume la distribución de temperatura horaria por ubicación mediante estadísticos de posición y dispersión. Los extremos permanecen visibles tras contrastarlos con límites físicos amplios.",
+    "lectura": "Cajamarca presenta un régimen térmico inferior al de las referencias costeras. La separación espacial del nivel y de la dispersión justifica ajustar y evaluar modelos por ciudad.",
+    "alcance": "Los límites de −90 a 65 °C son una regla de dominio amplia, no una normal climática local. Un valor que pasa esta prueba todavía puede ser anómalo respecto de su temporada y se estudia en F05."
+  },
+  "F02-06": {
+    "metodo": "Se filtran las horas con precipitación mayor que cero para examinar la distribución de la lluvia efectiva. La transformación o escala del gráfico facilita observar una cola que se ocultaría al incluir muchas horas secas.",
+    "lectura": "La lluvia tiene una distribución asimétrica y concentra pocas horas muy húmedas. La cola no se descarta porque precisamente puede contener los episodios que interesa analizar en el proyecto.",
+    "alcance": "El filtro solo afecta la visualización; los ceros siguen en los datos diarios y en los modelos. Eliminar horas secas antes de calcular medias o probabilidades sesgaría la descripción del clima."
+  },
+  "F02-07": {
+    "metodo": "Se revisa la humedad relativa horaria por ubicación y se contrasta con el dominio físico de cero a cien por ciento. La distribución muestra diferencias y concentración de valores frecuentes.",
+    "lectura": "No se detectan observaciones fuera del intervalo permitido. La humedad queda disponible como variable descriptiva y como contexto de reportes actuales, aunque no se incorpora como predictor futuro de los modelos univariados.",
+    "alcance": "Un porcentaje alto no implica lluvia asegurada. La humedad relativa depende de la temperatura y no equivale a precipitación acumulada ni a probabilidad de inundación."
+  },
+  "F02-08": {
+    "metodo": "Se compara pressure_msl del histórico y se comprueba el intervalo de 800 a 1.100 hPa. La variable representa presión reducida al nivel del mar, según la solicitud de la API.",
+    "lectura": "Los valores cumplen la regla definida. Su magnitud puede ser similar entre referencias a distinta altitud porque la variable no es presión medida directamente a la elevación de cada punto.",
+    "alcance": "No se debe explicar Cajamarca como si su pressure_msl fuera presión de estación. La actualización conserva el ajuste altimétrico aeroportuario en otra columna y no lo usa como sustituto de este campo."
+  },
+  "F02-09": {
+    "metodo": "Se examina la velocidad del viento horario con unidades km/h. El control rechaza valores negativos o superiores al límite amplio de 400 km/h y conserva el resto de la distribución.",
+    "lectura": "La variación entre ubicaciones aporta contexto meteorológico y muestra por qué un promedio nacional ocultaría diferencias locales. En la corrida documentada no se requiere marcar valores inválidos en esta variable.",
+    "alcance": "El proyecto no calibra un modelo de ráfagas o de daños por viento. Además, el METAR aeroportuario se convierte de nudos a km/h multiplicando por 1,852 para permitir una lectura de unidades coherente."
+  },
+  "F02-10": {
+    "metodo": "Se aplica la agregación diaria: promedio de veinticuatro temperaturas y suma de veinticuatro precipitaciones. La figura comprueba el volumen final de días utilizables por ubicación.",
+    "lectura": "Cada una de las seis series aporta 4.344 días. La agregación reduce el costo de modelado sin omitir años y produce objetivos con significado claro: temperatura media diaria y lluvia acumulada diaria.",
+    "alcance": "Una máxima diaria del proveedor no es comparable directamente con la temperatura media diaria del modelo académico. La interfaz y el informe distinguen máxima, mínima y media para evitar conclusiones basadas en objetivos distintos."
+  },
+  "F03-01": {
+    "metodo": "Se trazan las temperaturas medias diarias de cada ubicación a lo largo del histórico completo. Los paneles o colores permiten seguir temporadas sin mezclar niveles regionales.",
+    "lectura": "Cajamarca promedia 14,279 °C; Tumbes, 25,920 °C. Las curvas costeras presentan ciclos anuales y variaciones entre años, mientras la sierra posee otro nivel y amplitud.",
+    "alcance": "Una línea diaria es descriptiva y no separa por sí sola tendencia, estacionalidad y ruido. Esa separación se realiza después con STL y modelos armónicos; no se interpreta cualquier subida como cambio permanente."
+  },
+  "F03-02": {
+    "metodo": "Se grafica la suma diaria de precipitación y se conservan todos los días secos. La frecuencia diaria facilita ubicar picos y períodos húmedos con fechas verificables.",
+    "lectura": "Cajamarca acumula lluvia de manera más frecuente: 68,646 % de sus días supera o iguala 1 mm. Lima registra 10,727 % bajo ese mismo criterio. El contraste evidencia regímenes que requieren umbrales propios.",
+    "alcance": "Las escalas y unidades deben revisarse antes de comparar alturas. Un acumulado puntual de reanálisis no es caudal de río, nivel del mar ni medida directa de inundación urbana."
+  },
+  "F03-03": {
+    "metodo": "Se agrupan temperaturas por mes del calendario conservando las diferencias entre ciudades. La distribución mensual combina varios años para resumir la temporada térmica habitual.",
+    "lectura": "Las diferencias entre meses justifican representar el ciclo anual mediante senos y cosenos. Una referencia única que ignore el mes podría marcar como anomalía un verano normal o subestimar un invierno inusual.",
+    "alcance": "El promedio de un mismo mes en distintos años no describe un año específico. En el modelo predictivo la estacionalidad se estima solo con el período disponible antes de cada corte de evaluación."
+  },
+  "F03-04": {
+    "metodo": "Se calcula la lluvia media diaria por mes y ubicación. Usar medias por día permite comparar meses de distinta duración sin atribuir la diferencia a que febrero tiene menos días.",
+    "lectura": "El norte costero y Cajamarca no comparten la misma intensidad ni distribución estacional. Esa heterogeneidad explica que un umbral en milímetros válido para una referencia resulte inadecuado en otra.",
+    "alcance": "El gráfico resume todo el período y puede recibir influencia de años muy húmedos. Para calcular los umbrales de anomalía se reserva una base fija 2015–2023, separada de los años posteriores."
+  },
+  "F03-05": {
+    "metodo": "Se transforma la serie de temperatura en un calendario con meses y años como categorías ordenadas. La intensidad de color representa el valor térmico y no un conteo de registros.",
+    "lectura": "Las bandas de color permiten localizar temporadas cálidas y episodios persistentes que son más difíciles de seguir en una línea extensa. Los factores de mes y año evitan que el calendario se dibuje como una superficie continua equivocada.",
+    "alcance": "La paleta debe leerse junto a su escala numérica. El color más intenso significa mayor temperatura dentro de la representación; no es un nivel oficial de peligro ni una clasificación de desastre."
+  },
+  "F03-06": {
+    "metodo": "Se estudia la distribución diaria de precipitación con sus ceros y cola positiva. La figura ayuda a decidir transformaciones y métricas que no dependan de una distribución simétrica.",
+    "lectura": "La combinación de días secos y pocos acumulados grandes explica que RMSE pueda aumentar bastante más que MAE. También motiva usar log1p en los modelos de lluvia y volver a milímetros al predecir.",
+    "alcance": "La inversión expm1 sin corrección de sesgo no garantiza estimar la media de una distribución lognormal. Esta decisión puede contribuir a subestimar picos y se incorpora a las limitaciones del modelo."
+  },
+  "F03-07": {
+    "metodo": "Se agrupa temperatura horaria por hora local y ubicación para describir el ciclo de un día. Se mantiene la zona America/Lima al extraer la hora.",
+    "lectura": "El contraste entre horas muestra por qué un METAR aislado no puede reemplazar una media de veinticuatro horas. Una lectura de la tarde puede diferir de la media diaria aunque ambas fuentes sean correctas.",
+    "alcance": "La curva promedio combina días y estaciones del año. No sustituye un pronóstico horario ni permite atribuir diferencias entre aeropuerto y celda de reanálisis exclusivamente a un error de medición."
+  },
+  "F03-08": {
+    "metodo": "Se define día lluvioso como acumulado diario de al menos 1 mm y se calcula su proporción por ubicación. El denominador es el total de 4.344 días válidos de cada referencia.",
+    "lectura": "Las proporciones son 68,646 % en Cajamarca, 26,634 % en Tumbes, 14,480 % en Trujillo, 14,204 % en Piura, 10,912 % en Chiclayo y 10,727 % en Lima.",
+    "alcance": "Este umbral descriptivo es distinto del percentil 99 usado para extremos. Un día con 1 mm puede ser lluvioso sin ser extraordinario; el porcentaje no expresa la probabilidad actual de una inundación."
+  },
+  "F03-09": {
+    "metodo": "Se ordenan todos los días-ubicación por precipitación de mayor a menor y se conservan los veinte primeros para inspección detallada. La etiqueta une fecha y referencia para evitar perder el contexto espacial.",
+    "lectura": "El máximo es Tumbes el 2 de abril de 2023, con 162,3 mm/día en el reanálisis. Piura alcanza un máximo histórico de 95,9 mm/día y Cajamarca de 115,2 mm/día.",
+    "alcance": "Los máximos se preservan en el dataset. Su interpretación debe contrastarse con boletines y fuentes locales, considerando que una coincidencia temporal con noticias no comprueba daños en ese punto de grilla."
+  },
+  "F03-10": {
+    "metodo": "Se resumen conjuntamente variables climáticas a frecuencia mensual. Esta agregación crea una unidad compatible con el índice oceánico y permite comparar patrones sin repetir un mes de NOAA por cada hora.",
+    "lectura": "Se generan 858 meses-ubicación desde enero de 2015 hasta noviembre de 2026. La columna dias identifica que el último mes solo contiene veintidós días.",
+    "alcance": "Una lluvia mensual parcial no debe compararse como total contra meses completos. El análisis de asociación restringe además la calibración a diciembre de 2023, donde los meses son completos y el período es explícito."
+  },
+  "F04-01": {
+    "metodo": "Se toma la temperatura diaria de Piura entre 2015 y 2023 y se crea una serie ts con frecuencia 365. STL robusto descompone ese vector con un patrón estacional periódico. Esta primera figura conserva la curva original como referencia.",
+    "lectura": "La entrada contiene 3.287 días completos. Las subidas y bajadas combinan un ciclo anual con variación entre años y desviaciones de corto plazo que todavía no están separadas en esta vista.",
+    "alcance": "La descomposición se restringe al pasado de calibración. Su objetivo es describir estructura temporal; no constituye una evaluación de pronóstico ni utiliza observaciones de la prueba final para ajustar los componentes."
+  },
+  "F04-02": {
+    "metodo": "Se extrae el componente trend de STL y se alinea con las fechas de Piura. Su suavizado reduce oscilaciones rápidas para revelar variación más lenta dentro del período de calibración.",
+    "lectura": "La curva deja ver episodios con un nivel térmico distinto del patrón local, sin obligar a que todo el movimiento sea una recta. Los cambios de nivel complementan la exploración visual de la serie original.",
+    "alcance": "Esta tendencia suavizada no se extrapola para afirmar un cambio climático futuro. STL utiliza vecindarios temporales y en los bordes tiene más incertidumbre; la variación lenta puede tener múltiples causas."
+  },
+  "F04-03": {
+    "metodo": "Se representa seasonal de STL con s.window=\"periodic\". El componente repite una forma anual estimada a partir de los años disponibles y se expresa como desviación respecto del nivel de la serie.",
+    "lectura": "Valores estacionales positivos indican meses del ciclo con temperatura esperada por encima del componente lento; los negativos compensan el ciclo en la parte más fresca del año. No representan temperatura absoluta.",
+    "alcance": "La frecuencia 365 aproxima un año y no trata de manera exacta los días bisiestos. Para el modelo armónico se usa 365,25 días, por lo que no deben presentarse ambos calendarios como matemáticamente idénticos."
+  },
+  "F04-04": {
+    "metodo": "Se calcula el residuo como original menos tendencia y estacionalidad de STL. La línea se interpreta en grados Celsius y permite estudiar si, después de retirar estructura, persisten secuencias de desviaciones.",
+    "lectura": "La dispersión residual conserva episodios positivos y negativos. No todo residuo es un error de dato: parte corresponde a variabilidad meteorológica que el suavizado no describe.",
+    "alcance": "El residuo de STL no es el mismo z robusto de F05. F05 utiliza una regresión de referencia y MAD estimados hasta 2023; mezclar sus escalas produciría una interpretación equivocada del umbral tres."
+  },
+  "F04-05": {
+    "metodo": "La función acf calcula la correlación del residuo de Piura con versiones desplazadas hasta sesenta días. El rezago cero vale uno por definición y no es evidencia de capacidad predictiva.",
+    "lectura": "Las correlaciones de rezagos próximos muestran memoria temporal que no desaparece al retirar tendencia y estación. Esto motiva comparar un componente autoregresivo AR(1) en el pronóstico.",
+    "alcance": "La autocorrelación no demuestra causalidad ni determina por sí sola el orden óptimo de un modelo. Los rezagos y bandas orientan el diagnóstico; la decisión de uso se contrasta mediante validación temporal."
+  },
+  "F04-06": {
+    "metodo": "La función pacf estima la asociación parcial entre residuo actual y rezagos, controlando los desplazamientos intermedios. Se muestran sesenta rezagos sobre la serie calibrada, sin incluir años de evaluación posterior.",
+    "lectura": "El primer coeficiente parcial es aproximadamente 0,767. Su tamaño respalda la existencia de dependencia a un día que una media estacional aislada podría dejar sin representar.",
+    "alcance": "Un primer rezago alto no garantiza que AR(1) sea el mejor predictor. La comparación incluye dos referencias sencillas y un bosque recursivo; el ganador se determina con MAE fuera del ajuste."
+  },
+  "F04-07": {
+    "metodo": "Se agregan temperaturas al mes y se resta a cada valor la media de su mismo mes en 2015–2023. Para cada ciudad se correlaciona esa anomalía con Niño 1+2 contemporáneo y con rezagos de uno a seis meses.",
+    "lectura": "Las asociaciones contemporáneas son altas en varias referencias costeras: Trujillo 0,913, Lima 0,906 y Chiclayo 0,901. Cajamarca alcanza alrededor de 0,809 a dos meses y Tumbes 0,796 a un mes.",
+    "alcance": "El resultado es exploratorio: hay autocorrelación, posibles tendencias y selección de máximos entre rezagos. No se hace inferencia causal ni se incorpora un índice oceánico futuro no publicado al modelo."
+  },
+  "F04-08": {
+    "metodo": "Se repite el cálculo por rezagos utilizando anomalías de lluvia mensual, tras retirar la media del mismo mes de calibración. Los valores positivos indican covariación entre SST oceánica pasada y precipitación regional.",
+    "lectura": "A rezago cero destacan Tumbes con 0,396, Trujillo con 0,315 y Piura con 0,286. Cajamarca permanece cerca de cero; su asociación contemporánea es −0,019. La relación es heterogénea por territorio.",
+    "alcance": "La menor magnitud frente a temperatura impide resumir todas las lluvias como respuesta uniforme a El Niño. Se comparan 42 combinaciones y no se corrige multiplicidad; el gráfico no entrega una alerta validada de inundación."
+  },
+  "F04-09": {
+    "metodo": "Se colocan anomalías mensuales de precipitación frente al índice Niño 1+2 del mismo mes. Cada punto conserva su ubicación y permite revisar dispersión, concentraciones y valores influyentes.",
+    "lectura": "La nube puede mostrar meses cálidos del océano que coinciden con lluvia superior a su referencia, especialmente en el norte, pero también meses con respuestas distintas. La forma dispersa amplía lo que resume una correlación.",
+    "alcance": "No existe en este ajuste una etiqueta de ciudad devastada, exposición urbana o caudal. Una relación entre dos variables climáticas no equivale a un modelo de daños ni permite anunciar un sismo."
+  },
+  "F04-10": {
+    "metodo": "Se grafica Niño 1+2 en el período usado para calibrar las asociaciones, con fechas mensuales alineadas al clima. La serie contextualiza qué oscilaciones oceánicas fueron incluidas en el análisis.",
+    "lectura": "Los episodios oceánicos cálidos y fríos ayudan a situar los años de estudio. La ventana común termina en diciembre de 2023; la descarga histórica extensa se conserva por separado para otras investigaciones.",
+    "alcance": "El índice utilizado corresponde a una región y referencia específicas de NOAA. La clasificación oficial peruana de un evento requiere indicadores y comunicados de ENFEN; no se reemplaza por esta curva académica."
+  },
+  "F05-01": {
+    "metodo": "Para cada ciudad se ajusta temperatura a tendencia y tres pares de armónicos anuales usando 2015–2023. Se divide el residuo por MAD corregido con constante 1,4826 y se muestra el caso Piura con umbrales −3 y 3.",
+    "lectura": "Cruzar cualquiera de las líneas significa que la temperatura diaria se aleja más de tres escalas robustas de la referencia. La señal puede ser cálida o fría y conserva su fecha y duración.",
+    "alcance": "El umbral es una regla de detección, no una probabilidad normal exacta. La extrapolación de una referencia fija a 2024–2026 puede revelar cambios de régimen o falta de adaptación, además de episodios meteorológicos."
+  },
+  "F05-02": {
+    "metodo": "Se compara la distribución de z_robusto del período de calibración con la del período posterior. Ambos grupos usan la misma referencia estimada hasta 2023, lo que evita recalcular la normalidad con el futuro.",
+    "lectura": "La masa posterior se desplaza y amplía respecto de la calibración. Ese cambio es coherente con el aumento de señales térmicas posteriores: 858 días-ubicación frente a 121 en calibración.",
+    "alcance": "Los períodos tienen distinta duración y el histograma muestra conteos, no tasas directamente comparables. Deben revisarse denominadores y porcentajes antes de atribuir el cambio solo a una frecuencia de extremos mayor."
+  },
+  "F05-03": {
+    "metodo": "Se cuentan señales térmicas abs(z_robusto)>3 por ciudad y período. Las barras distinguen calibración de posterior y hacen visible qué referencias concentran más desviaciones respecto de la base fija.",
+    "lectura": "Por ejemplo, Chiclayo pasa de 24 señales de calibración a 172 posteriores; Piura de 20 a 165; Lima de 27 a 159. En el conjunto se conservan 979 señales térmicas.",
+    "alcance": "Estos conteos no equivalen a emergencias independientes. Días consecutivos de un mismo episodio se agrupan después para no presentar una ola persistente como muchos eventos físicos separados."
+  },
+  "F05-04": {
+    "metodo": "Se estima por ciudad el percentil 99 de lluvia diaria de 2015–2023. Se marca un día cuando supera ese umbral y además acumula más de 1 mm; los datos extremos no se eliminan.",
+    "lectura": "La base produce 33 excedencias por ciudad y el período posterior añade cantidades distintas. El total es 250 días-ubicación con lluvia extrema según la regla; Tumbes añade once y Cajamarca dieciséis después de 2023.",
+    "alcance": "El percentil es regional y empírico. No incorpora cuencas, drenaje, humedad de suelo ni exposición; por eso una señal estadística de lluvia no determina qué barrio sufrirá una inundación."
+  },
+  "F05-05": {
+    "metodo": "Se cuenta por año y ciudad la unión de señales térmicas o pluviométricas. Si un día cumple ambas, se cuenta una sola vez en esta figura para evitar duplicación dentro de la unión.",
+    "lectura": "El mapa de calor muestra en qué años y referencias se concentran días fuera de la base. Permite orientar la revisión de episodios concretos, en vez de analizar solo un total de todo el histórico.",
+    "alcance": "El último año es parcial hasta el 22 de noviembre. Las intensidades de color son conteos y deben interpretarse con exposición temporal equivalente al comparar un año completo con 2026."
+  },
+  "F05-06": {
+    "metodo": "Se superpone la lluvia diaria de Piura con una línea horizontal igual a su P99 de calibración. La referencia se estima una vez con 2015–2023 y se extiende hacia el período posterior.",
+    "lectura": "La línea se sitúa en 19,612 mm/día. Los picos superiores quedan identificados como candidatos a revisión, mientras lluvias menores pueden ser frecuentes sin cumplir la condición de extremo.",
+    "alcance": "La referencia anual no está condicionada al mes. Por ello mezcla temporadas y se debe evaluar si umbrales mensuales o por estación mejorarían la detección sin producir demasiadas falsas señales."
+  },
+  "F05-07": {
+    "metodo": "Se comparan temperatura diaria de reanálisis y temperatura esperada por la regresión armónica de cada referencia. La diagonal representa igualdad y los colores distinguen ciudades.",
+    "lectura": "La separación entre nubes responde en parte al distinto nivel térmico regional. La distancia vertical de un punto a la diagonal muestra una desviación de referencia y permite identificar dónde se concentran residuos de un mismo signo.",
+    "alcance": "La diagonal no representa una validación de pronóstico: la referencia se ajusta con datos de calibración y la figura mezcla observaciones de períodos distintos. Su utilidad es diagnóstica, no una medida de exactitud futura."
+  },
+  "F05-08": {
+    "metodo": "Se cuentan días que superan simultáneamente el umbral térmico y el umbral de lluvia de su ciudad. La intersección se calcula con un operador lógico AND y conserva una unidad día-ubicación.",
+    "lectura": "La coincidencia identifica casos donde conviene inspeccionar dos variables a la vez. Su número puede ser mucho menor que el de señales aisladas porque los criterios responden a fenómenos y escalas diferentes.",
+    "alcance": "Coincidir en una fecha no significa que calor cause lluvia o viceversa. Tampoco prueba daños; para estudiar impacto harían falta reportes georreferenciados, infraestructura y condiciones de la cuenca."
+  },
+  "F05-09": {
+    "metodo": "Se ordenan los días por valor absoluto del z robusto y se seleccionan veinte desviaciones térmicas mayores. La dirección de la barra conserva si la desviación es cálida o fría.",
+    "lectura": "El caso principal de este corte es Lima el 16 de noviembre de 2026: media ERA5 de 26,513 °C, referencia de 20,069 °C y z de 6,837. El gran residuo merece revisión de persistencia y contexto.",
+    "alcance": "Una desviación grande no se borra por ser extrema. Se conserva el dato, se contrasta la fuente y se distingue una observación de reanálisis de una medición de estación o de una afirmación sobre daño urbano."
+  },
+  "F05-10": {
+    "metodo": "Se calcula el porcentaje de días con señal térmica dentro de cada ciudad y mes. El denominador mensual evita confundir meses con más observaciones con mayor proporción de señales.",
+    "lectura": "El calendario permite observar si la referencia falla especialmente en determinadas temporadas. Esta lectura ayuda a proponer recalibración o modelos con cambios de régimen cuando el error es persistente y estacional.",
+    "alcance": "El porcentaje es retrospectivo y calculado sobre la serie disponible. No es una probabilidad de desastre ni una predicción de la señal del mes siguiente; requeriría evaluación específica fuera de muestra."
+  },
+  "F06-01": {
+    "metodo": "Se promedia el MAE de los tres orígenes de validación para cada método y variable. Los paneles usan unidades independientes: grados Celsius para temperatura y milímetros diarios para lluvia.",
+    "lectura": "Se comparan persistencia semanal, estacional anual, armónicos con AR(1) y bosque recursivo. La selección se realiza por ciudad y objetivo, aunque esta figura resume el comportamiento general entre referencias.",
+    "alcance": "Un promedio agregado puede ocultar diferencias locales. El modelo que se conserva para cada serie es el de menor MAE medio de sus propios tres bloques, sin usar la prueba final para cambiar la selección."
+  },
+  "F06-02": {
+    "metodo": "Se evalúan los cuatro métodos en los veintiocho días finales reservados y se resume su MAE. Los modelos de esa prueba solo ven datos hasta el 25 de octubre de 2026.",
+    "lectura": "La clasificación puede diferir de la validación. Los modelos elegidos acumulan MAE medio de 2,509 °C en temperatura y 3,544 mm/día en lluvia; varios métodos sencillos resultan competitivos en ese corte.",
+    "alcance": "No se reetiqueta como ganador al mejor de la prueba. Hacerlo convertiría el bloque final en otro conjunto de selección y produciría una estimación optimista de desempeño."
+  },
+  "F06-03": {
+    "metodo": "Se presentan RMSE por ciudad, variable y método en la prueba final. Al elevar el error al cuadrado antes de promediar, esta métrica penaliza especialmente desviaciones grandes.",
+    "lectura": "Para el seleccionado de Tumbes la lluvia tiene RMSE 12,559 mm/día frente a MAE 9,821; en Cajamarca, RMSE 10,829 frente a MAE 8,401. Los picos y el sesgo afectan de forma desigual a cada referencia.",
+    "alcance": "Los paneles deben leerse dentro de su propia unidad y escala. No corresponde decir que una lluvia con RMSE diez es peor que una temperatura con RMSE tres sin considerar objetivos y variabilidad distintos."
+  },
+  "F06-04": {
+    "metodo": "Se agrupan errores absolutos de validación por horizonte de uno a veintiocho días, método y variable. Los predictores recursivos incorporan sus propias predicciones y no etiquetas reales intermedias.",
+    "lectura": "La curva permite comprobar si el error crece o cambia conforme se aleja el origen. Esta dependencia hace necesario informar el horizonte total desde el último día observado, incluso cuando la interfaz muestra solo siete días futuros.",
+    "alcance": "El gráfico promedia ciudades y tres cortes. No calibra una banda específica para cada horizonte ni garantiza que la forma del error se repita en otro año o durante un episodio extremo."
+  },
+  "F06-05": {
+    "metodo": "Se superponen las cuatro predicciones de temperatura de Piura y la línea negra del reanálisis reservado. Todas comparten origen de prueba y fechas objetivo, evitando comparar horizontes distintos.",
+    "lectura": "El método seleccionado por validación, armónicos AR(1), obtiene MAE 3,854 °C y sesgo −3,854 °C en Piura. La coincidencia de magnitudes indica subestimación sistemática a lo largo de ese bloque.",
+    "alcance": "El deterioro posterior evidencia límites de generalización y no se oculta. La curva no demuestra por sí sola que El Niño sea la causa: se necesitarían atribución física y un diseño con controles adicionales."
+  },
+  "F06-06": {
+    "metodo": "Se contrastan las cuatro predicciones diarias de lluvia de Piura con su reanálisis observado en prueba. Las salidas del modelo se vuelven a milímetros y se limitan inferiormente a cero.",
+    "lectura": "El seleccionado alcanza MAE 0,968 mm/día y mejora aproximadamente 41,606 % respecto de la persistencia semanal en ese bloque. Puede seguir suavizando picos aunque mejore el promedio absoluto.",
+    "alcance": "Un buen MAE en una ventana no valida detección de inundaciones ni habilidad en todas las ciudades. Es necesario revisar episodios extremos, sesgo y cobertura de bandas por separado."
+  },
+  "F06-07": {
+    "metodo": "Se ubica el valor real en un eje y el pronosticado en el otro, con una diagonal de igualdad. La figura utiliza únicamente predicciones de la prueba final y separa temperatura de lluvia.",
+    "lectura": "Los puntos próximos a la diagonal corresponden a errores pequeños. Nubes por debajo evidencian subestimación; acumulación cerca de cero en lluvia revela dificultad para reproducir valores elevados.",
+    "alcance": "Esta es una inspección visual complementaria. No reemplaza métricas numéricas, no agrega observaciones independientes y no justifica comparar magnitudes de variables en unidades distintas."
+  },
+  "F06-08": {
+    "metodo": "Se calcula real menos predicho en validación y se muestran densidades por método. La forma de cada distribución expone sesgo, dispersión y colas más allá de un único promedio.",
+    "lectura": "Los errores absolutos del método seleccionado se usan para obtener q90 por ciudad y variable. Ese cuantil construye una banda empírica alrededor del pronóstico, manteniendo el origen de sus residuos.",
+    "alcance": "Los residuos provienen de tres bloques temporales, pueden estar autocorrelacionados y no se separan por horizonte. Por ello la banda no puede anunciarse como intervalo con cobertura futura garantizada del 90 %."
+  },
+  "F06-09": {
+    "metodo": "Se resume el sesgo medio predicho menos real por método y variable durante la prueba. El signo se conserva: positivo significa sobreestimación y negativo, subestimación.",
+    "lectura": "En las temperaturas costeras seleccionadas el sesgo es marcadamente negativo. En lluvia de Tumbes alcanza −9,821 mm/día y coincide con su MAE, mostrando una falla sostenida para anticipar ese bloque húmedo.",
+    "alcance": "Corregir el sesgo con el propio bloque final y volver a informar su error produciría fuga de evaluación. Una corrección debe calibrarse en datos anteriores y validarse en un período nuevo."
+  },
+  "F06-10": {
+    "metodo": "Se cuenta qué método ganó la validación de cada una de las doce series. La selección es independiente por combinación de ubicación y variable y conserva la tabla con su MAE.",
+    "lectura": "Once objetivos seleccionan armónicos AR(1). La excepción es temperatura de Cajamarca, que selecciona bosque recursivo con MAE de validación 0,713 °C y MAE final 0,740 °C.",
+    "alcance": "La mayoría de selecciones no demuestra superioridad universal ni elimina las referencias sencillas. El proyecto conserva todos los resultados y distingue decisión previa, desempeño final y pronóstico operativo."
+  },
+  "F07-01": {
+    "metodo": "Se leen las seis páginas HTML aeroportuarias de NOAA/NWS y se extrae la celda Temperature de sus tablas. El parser conserva el valor Celsius entre paréntesis, ICAO, fecha del reporte y archivo HTML.",
+    "lectura": "La corrida recupera seis reportes aeroportuarios reales. Cada barra corresponde a una lectura puntual del aeropuerto asociado a la ciudad; el valor no se obtiene del promedio diario ERA5.",
+    "alcance": "El scraping es útil para demostrar adquisición reciente, pero no crea por sí solo un histórico horario homogéneo de estación. La ubicación del aeropuerto y la celda del reanálisis pueden diferir en altitud y entorno."
+  },
+  "F07-02": {
+    "metodo": "Se extrae Relative Humidity de la misma tabla HTML. El porcentaje se interpreta como observación del reporte y solo se convierte a número cuando el texto coincide con el patrón esperado.",
+    "lectura": "Los seis reportes aportan una comprobación reciente de humedad. La extracción queda vinculada al HTML conservado y a su huella, de modo que se puede revisar exactamente qué publicó la fuente.",
+    "alcance": "Si la estructura cambia o falta el campo, el parser no genera un porcentaje ficticio. La advertencia o ausencia debe conservarse y no se reemplaza por el dato de otra fuente para simular éxito."
+  },
+  "F07-03": {
+    "metodo": "Se resta el instante UTC de observación al instante UTC de consulta y se expresa la edad en horas. El código marca vigente si la edad está entre −1 y 6 horas, tolerando un pequeño desfase de reloj.",
+    "lectura": "En el corte documentado los seis reportes son recientes y sus edades son inferiores a seis horas. La columna permite diferenciar una descarga recién realizada de una observación que en realidad tiene varias horas de antigüedad.",
+    "alcance": "Una consulta exitosa puede devolver un reporte viejo. Por eso hora de consulta y hora de medición se conservan por separado; no se etiqueta todo valor descargado como observación del momento."
+  },
+  "F07-04": {
+    "metodo": "Se representa la temperatura horaria operativa de Piura recibida de la API. La ventana incluye catorce días anteriores y siete días de previsión según los parámetros de la solicitud.",
+    "lectura": "El snapshot completo contiene 3.024 filas entre seis referencias. Cada hora se clasifica como estimación operativa archivada o pronóstico del proveedor según su relación con el instante de consulta.",
+    "alcance": "Las estimaciones archivadas tampoco son estaciones observadas ni una extensión idéntica de ERA5. Se mantienen separadas y no se añaden a la serie de entrenamiento como si fueran del mismo producto."
+  },
+  "F07-05": {
+    "metodo": "Se grafica precipitación horaria del snapshot operativo. Cada valor conserva fecha_hora_peru, ubicación y consultado_utc para reproducir el corte aun cuando el proveedor revise la previsión después.",
+    "lectura": "Los picos horarios muestran cuándo el modelo externo espera o estima lluvia en su ventana. La acumulación de esas horas solo debe compararse con otra suma si comparten fecha local y cobertura completa.",
+    "alcance": "Esta salida no constituye verificación de que la lluvia ocurrió. Su utilidad operativa se evaluará cuando existan observaciones posteriores comparables; el proyecto no atribuye a esta API las métricas de los modelos académicos."
+  },
+  "F07-06": {
+    "metodo": "Se ejecuta predecir sobre los modelos finales de temperatura ajustados hasta el 22 de noviembre de 2026. Se conserva origen y pasos_desde_origen en cada fila.",
+    "lectura": "La salida académica incluye veintidós días por objetivo en este corte: cubre la brecha del histórico y catorce días configurados de extensión. El dashboard selecciona los siete días posteriores a la fecha local de consulta.",
+    "alcance": "El primer día mostrado en diciembre no es horizonte uno: el origen sigue siendo noviembre 22. El desfase debe explicarse para no presentar un modelo antiguo como si hubiera sido entrenado con el METAR del momento."
+  },
+  "F07-07": {
+    "metodo": "Se pronostica lluvia diaria con el método seleccionado por ciudad, usando log1p cuando corresponde y expm1 para volver a la unidad original. Las predicciones negativas se limitan a cero.",
+    "lectura": "Las curvas resultantes son acumulados estimados en mm/día, diferentes de las probabilidades porcentuales del proveedor. El modelo univariado suele producir trayectorias suaves y puede fallar en picos intensos.",
+    "alcance": "El METAR de un aeropuerto no se usa para entrenar un nuevo modelo de precipitación. El ajuste experimental guardado solo afecta temperatura y no se comunica como mejora demostrada de la lluvia."
+  },
+  "F07-08": {
+    "metodo": "Se añade al pronóstico de temperatura de Piura una banda simétrica basada en el percentil 90 de errores absolutos de validación del modelo elegido. El ancho se conserva explícito en las columnas inferior y superior.",
+    "lectura": "La región sombreada hace visible que la línea central no es una certeza. La amplitud se estima con tres bloques anteriores y no utiliza residuos de la prueba final para quedar artificialmente bien calibrada.",
+    "alcance": "En Piura la cobertura observada de esta regla en prueba fue 7,143 %, muy por debajo del 90 %. El informe no la presenta como garantía y recomienda recalibración con datos recientes y bandas dependientes del horizonte."
+  },
+  "F07-09": {
+    "metodo": "Se presentan los siete días siguientes de lluvia previstos por Open-Meteo y la referencia P99 de lluvia histórica de cada ciudad. Las fechas y fuente de consulta acompañan los resultados.",
+    "lectura": "En el snapshot RUN_20261130_185146_12052 ninguno de los 42 días-ubicación futuros supera P99. Esto difiere de snapshots anteriores, lo que demuestra por qué cada consulta debe tener su propia versión.",
+    "alcance": "No superar P99 no significa ausencia de riesgo: puede llover durante varios días, existir vulnerabilidad urbana o saturación previa. La comparación entre proveedor y ERA5 tampoco está calibrada como probabilidad de inundación."
+  },
+  "F07-10": {
+    "metodo": "Se cuentan consultas de la corrida por tipo y estado de extracción. Las categorías separan scraping HTML de NOAA, API meteorológica y catálogo sísmico, sin llamar scraping a todas las peticiones.",
+    "lectura": "El corte incluye seis HTML, dos consultas meteorológicas y una consulta USGS, todas con URL, fecha, estado y SHA256. Las nueve evidencias se conservan dentro de la carpeta descargas de la ejecución.",
+    "alcance": "Un HTTP 200 no basta para asegurar contenido válido: se comprueba la estructura y las columnas. Una falla se registra como advertencia y se conserva el snapshot anterior con su fecha, sin simular una actualización."
+  },
+  "F08-01": {
+    "metodo": "Se agregan por mes los eventos reportados de magnitud al menos cuatro dentro del recuadro de estudio. El calendario local de Perú asigna cada instante UTC a su fecha correspondiente.",
+    "lectura": "El catálogo integrado contiene 4.289 eventos únicos desde 2015 y 4.159 cumplen M≥4. Las oscilaciones mensuales describen actividad registrada por USGS en Perú y su entorno, incluidos mar y países vecinos.",
+    "alcance": "El último mes es parcial y los cambios de detección o revisión pueden afectar comparaciones. Un conteo alto no anuncia un terremoto futuro y el umbral M4 no demuestra completitud homogénea del catálogo."
+  },
+  "F08-02": {
+    "metodo": "Se suma el conteo diario M≥4 en ventanas móviles de siete días alineadas a la derecha. Los primeros seis días no tienen una ventana completa y no se rellenan como si la tuvieran.",
+    "lectura": "Los picos muestran concentración reciente de eventos reportados y facilitan localizar secuencias para examinar sus IDs, magnitudes y profundidades. Una ventana suaviza variación diaria sin modificar eventos originales.",
+    "alcance": "Una concentración puede incluir réplicas u otras secuencias, pero el código no aplica un modelo de declustering ni asigna causalidad física. Tampoco transforma el pico en aviso de fecha o magnitud del próximo evento."
+  },
+  "F08-03": {
+    "metodo": "Se construye un histograma de magnitud con intervalos de 0,2 unidades sobre el catálogo M≥2,5 descargado. Se conserva magType para no ocultar que las magnitudes provienen de escalas diferentes.",
+    "lectura": "Predominan valores intermedios dentro de la cobertura reportada; el catálogo contiene 3.571 eventos de tipo mb y otros tipos, como magnitudes de momento. Los máximos son menos frecuentes.",
+    "alcance": "No se ajusta una ley de recurrencia ni se estima magnitud de completitud. Mezclar magnitudes sin homogeneizarlas y extrapolar la cola sería insuficiente para cuantificar peligro sísmico."
+  },
+  "F08-04": {
+    "metodo": "Se clasifican profundidades en menos de 70 km, de 70 a menos de 300 km y al menos 300 km, según los intervalos del código. Se cuentan eventos en cada grupo.",
+    "lectura": "La distribución arroja 2.210 superficiales, 2.029 intermedios y 50 profundos. La presencia de distintos focos explica por qué dos eventos con magnitud similar no tienen necesariamente la misma relación con la superficie.",
+    "alcance": "La etiqueta gráfica profunda >300 es una abreviatura; el intervalo implementado incluye 300. La profundidad es una dimensión descriptiva y no basta para estimar daños, intensidad o exposición urbana."
+  },
+  "F08-05": {
+    "metodo": "Se coloca profundidad en el eje horizontal y magnitud en el vertical, distinguiendo magType por color. Cada punto representa un ID único después de incorporar su revisión más reciente disponible.",
+    "lectura": "La nube permite observar eventos de magnitud comparable a diferentes profundidades y revisar posibles concentraciones por tipo de magnitud. No se calcula una relación causal a partir de su posición.",
+    "alcance": "El tamaño de un terremoto no es igual a la intensidad experimentada en una ciudad. La distancia hipocentral, el suelo, la atenuación y las construcciones serían necesarios para estudiar afectación local."
+  },
+  "F08-06": {
+    "metodo": "Se dibujan países de una cartografía local y se superponen epicentros. El tamaño codifica magnitud reportada y el color profundidad; las coordenadas delimitan latitud −20 a 1 y longitud −84 a −68.",
+    "lectura": "Los puntos muestran actividad costera, oceánica y continental a escala regional. Parte de los eventos pertenece a Ecuador, Chile, Bolivia u otros sectores incluidos; no se etiqueta todo el conjunto como exclusivamente peruano.",
+    "alcance": "La cartografía no mide exposición ni intensidad. La ubicación del epicentro es una coordenada del catálogo y puede ser revisada; el mapa interactivo permite consultar los atributos y su procedencia."
+  },
+  "F08-07": {
+    "metodo": "Se calcula la distancia de Haversine entre cada epicentro y las seis referencias urbanas. Luego se cuentan eventos M≥4 cuya distancia a una referencia no supera doscientos kilómetros.",
+    "lectura": "Las barras cuantifican cercanía bajo una regla explícita. Tumbes, por ejemplo, acumula 222 eventos que satisfacen el filtro en el catálogo de este corte; el resto de ciudades conserva su propio conteo.",
+    "alcance": "Un mismo evento puede quedar dentro de dos círculos y aparecer en ambas barras. No se suman los conteos como eventos únicos ni se interpreta distancia como daño o intensidad observada."
+  },
+  "F08-08": {
+    "metodo": "Para cada año se obtiene la mayor magnitud reportada y el total de eventos del catálogo. La línea sigue máximos anuales y el tamaño del punto añade contexto de volumen.",
+    "lectura": "El máximo del conjunto es M8,0 del 26 de mayo de 2019, a 122,57 km de profundidad, con referencia USGS 78 km NE of Navarro, Peru. La ciudad más cercana entre las seis estudiadas es Cajamarca, a 388,465 km.",
+    "alcance": "Un máximo histórico no es un límite físico futuro ni un pronóstico. La lista de seis referencias tampoco incluye todas las ciudades; la más cercana de este conjunto no es necesariamente la localidad realmente más cercana al epicentro."
+  },
+  "F08-09": {
+    "metodo": "Se ordenan los instantes de eventos M≥4 y se calcula la diferencia en horas entre consecutivos. El eje horizontal logarítmico permite representar intervalos muy cortos y otros mucho mayores.",
+    "lectura": "La distribución expone tiempos irregulares entre reportes. La variación confirma que estos datos no tienen frecuencia regular de medición como el histórico meteorológico horario.",
+    "alcance": "El tiempo transcurrido no fija la fecha siguiente. No se usa una cuenta regresiva sísmica ni un pronóstico de terremotos; los ceros diarios significan ausencia de eventos que cumplen el filtro en el catálogo."
+  },
+  "F08-10": {
+    "metodo": "Se agrupan por año y mes los conteos diarios M≥4 y se muestran como calendario de actividad. Cada celda representa un acumulado mensual del dominio geográfico constante.",
+    "lectura": "La vista facilita revisar meses con mayor actividad reportada y compararlos con eventos concretos. Complementa la línea mensual al mostrar la posición estacional sin afirmar que exista una temporada sísmica.",
+    "alcance": "El Niño no se incorpora como predictor de estos conteos. El proyecto mantiene una comparación visual territorial entre peligros, pero no establece que los episodios oceánicos originen terremotos ni que las lluvias permitan anticiparlos."
+  },
+  "F09-01": {
+    "metodo": "Antes de finalizar el pipeline se cuentan las figuras producidas por las ocho fases anteriores. El cierre añade después sus diez figuras y completa el registro de identificadores.",
+    "lectura": "La distribución esperada es diez por fase F01 a F08: ochenta antes del cierre y noventa en el producto final. La auditoría de contenido revisa que no sean archivos vacíos con extensión PNG.",
+    "alcance": "El número de imágenes acredita cobertura documental, no calidad de un modelo. Cada figura debe responder una pregunta y mantener correspondencia con datos, código y versión."
+  },
+  "F09-02": {
+    "metodo": "Se agrupan los pasos registrados por fase. Cada paso conserva acción, resultado, justificación, estado y archivo, permitiendo reconstruir por qué se realizó una operación.",
+    "lectura": "La densidad de pasos varía porque adquisición, modelado y actualización tienen decisiones diferentes. La bitácora permite revisar una transformación incluso cuando no produjo un cambio, como contar cero duplicados.",
+    "alcance": "En una actualización se reutilizan etapas válidas anteriores: sus filas conservan el run_id original. El estado publicado es una vista compuesta y no se reescribe su procedencia para simular que todo se recalculó."
+  },
+  "F09-03": {
+    "metodo": "Se cuenta el estado de los pasos de la corrida o vista compuesta. Los estados permiten distinguir acciones correctas de advertencias y fallos conservados en el historial.",
+    "lectura": "Las corridas fallidas no se presentan como versiones completas. La publicación del estado de dashboard ocurre al cierre, después de generar dataset, figuras, registros y Excel de la ejecución.",
+    "alcance": "Un cierre válido no borra incidencias anteriores. Para evaluar estabilidad se debe consultar registro_ejecuciones y errores históricos; una prueba de interfaz o una demostración SIM es un artefacto distinto de un entrenamiento completo."
+  },
+  "F09-04": {
+    "metodo": "Se agrupan las extracciones por tipo de fuente. La figura distingue de forma explícita tablas HTML, API meteorológica y API de catálogo sísmico.",
+    "lectura": "El scraping NOAA conserva seis originales HTML. Las APIs conservan sus respuestas independientes y sus parámetros; esta separación demuestra qué parte aplica el tema de web scraping de la materia.",
+    "alcance": "La versión pública de Pages consulta APIs desde el navegador, mientras el scraping HTML y Excel maestro pertenecen a R local. La arquitectura no promete ejecutar un servidor R dentro de GitHub Pages."
+  },
+  "F09-05": {
+    "metodo": "Se resume la distribución de tamaños de archivos que aparecen en versiones.csv. Cada entrada tiene ruta, bytes, SHA256 y versión de código para identificar exactamente qué recurso se leyó.",
+    "lectura": "La huella del histórico horario permite verificar que una copia descomprimida reproduce el mismo contenido. Las diferencias entre archivos no se basan solo en su nombre o fecha de modificación.",
+    "alcance": "Una huella detecta identidad o cambio, pero no demuestra exactitud de las mediciones. También es necesario conservar el manifiesto del RUN y diferenciar cambios de presentación posteriores del origen de los modelos."
+  },
+  "F09-06": {
+    "metodo": "Se cuentan modelos finales por variable a partir de la tabla de ganadores. Cada combinación ubicación y objetivo conserva un único método elegido mediante validación temporal.",
+    "lectura": "Existen seis modelos de temperatura y seis de lluvia. Los doce se exportan además a la página estática; la prueba de paridad reproduce quince horizontes con diferencias numéricas inferiores a 1e−6 frente a R.",
+    "alcance": "Exportar un modelo no lo actualiza ni mejora sus métricas. El origen histórico y las limitaciones de la evaluación siguen siendo los mismos en R y en la versión web."
+  },
+  "F09-07": {
+    "metodo": "Se cuentan filas de las seis clases del dataset de entrega después de la actualización. La unión usa columnas compatibles y NA en los campos que no corresponden a una clase.",
+    "lectura": "La suma documentada es 633.851 filas: 625.536 ERA5, 948 NOAA mensual, 3.024 operativas, seis METAR, 48 previsiones diarias y 4.289 eventos sísmicos. El archivo conserva 52 columnas.",
+    "alcance": "La suma es un inventario de registros heterogéneos. No se entrena un modelo sobre todas las filas juntas ni se interpreta cada NA estructural como un problema de limpieza."
+  },
+  "F09-08": {
+    "metodo": "Se cuentan las evaluaciones de la prueba final por variable. Cada una corresponde a ciudad, método y bloque temporal reservado, y posee MAE, RMSE, sMAPE y sesgo.",
+    "lectura": "Cada variable tiene veinticuatro evaluaciones finales: seis ciudades por cuatro métodos. Junto a tres cortes de validación se obtienen 192 filas de métricas y 5.376 predicciones fuera de muestra.",
+    "alcance": "La comparación mantiene el mismo bloque para los métodos y no mezcla pronósticos operativos del proveedor con las métricas académicas. El horizonte y la unidad son parte indispensable del resultado."
+  },
+  "F09-09": {
+    "metodo": "Se calcula el porcentaje de días con señal térmica o de lluvia por ubicación sobre el histórico disponible. La unión evita contar dos veces un día que cumple ambos criterios.",
+    "lectura": "La proporción orienta a qué referencias dedicar revisión de episodios y contexto externo. Su denominador conserva los 4.344 días de cada serie, de modo que las diferencias no se explican por cantidades distintas de datos.",
+    "alcance": "Una señal es un resultado de reglas estadísticas, no un desastre verificado. Para pasar de peligro meteorológico a impacto urbano se necesitan variables de cuenca, exposición, vulnerabilidad y daños observados."
+  },
+  "F09-10": {
+    "metodo": "Se presenta la disponibilidad de capas que sostienen la evidencia: histórico, diario, mensual, modelos, scraping y bitácora. La figura funciona como lista de verificación reproducible del flujo.",
+    "lectura": "Los artefactos conectan datos descargados, transformaciones y salidas visibles. El informe, los IDs de imágenes, el Excel y el código permiten seguir una conclusión hasta su archivo de origen.",
+    "alcance": "La lista de capas disponibles no certifica que el proyecto prediga todos los peligros. Su resultado es un observatorio académico verificable, con pronóstico meteorológico evaluado y seguimiento sísmico descriptivo."
+  }
+}
