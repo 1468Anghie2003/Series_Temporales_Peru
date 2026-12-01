@@ -29,3 +29,5 @@ __pycache__/
 .codex/
 .agents/
 08_Pruebas/
+
+!docs/assets/datos.json.gz
