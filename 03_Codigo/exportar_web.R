@@ -23,5 +23,6 @@ data<-list(predicciones=s$predicciones[particion=="prueba"],logs=logs,ejecucione
 dir.create("docs/assets",recursive=TRUE,showWarnings=FALSE)
 write_json(data,"docs/assets/datos.json",dataframe="rows",auto_unbox=TRUE,digits=16,na="null",Date="ISO8601",POSIXt="ISO8601")
 json_raw <- readBin("docs/assets/datos.json", "raw", n = file.info("docs/assets/datos.json")$size)
-writeBin(memCompress(json_raw, type = "gzip"), "docs/assets/datos.json.gz")
+conexion_gz <- gzfile("docs/assets/datos.json.gz", open = "wb", compression = 9)
+tryCatch(writeBin(json_raw, conexion_gz), finally = close(conexion_gz))
 cat("EXPORTACION_WEB_OK",s$run_id,"\n")
