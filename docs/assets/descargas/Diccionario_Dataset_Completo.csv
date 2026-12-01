@@ -1,0 +1,53 @@
+﻿campo,unidad,descripcion
+ubicacion,texto,Ubicación de referencia; no identifica por sí sola una estación
+zona,categoría,"Costa norte, costa central o sierra norte"
+latitud_solicitada,grados WGS84,Latitud de referencia solicitada a ERA5
+longitud_solicitada,grados WGS84,Longitud de referencia solicitada a ERA5
+latitud_celda,grados WGS84,Centro de celda devuelto por el proveedor ERA5
+longitud_celda,grados WGS84,Centro de celda devuelto por el proveedor ERA5
+fecha_hora_peru,ISO8601 UTC-05,"Hora de validez; para Niño mensual es el primer día como etiqueta de mes, no una medición horaria"
+temperature_2m,°C,Temperatura; media de celda ERA5 u observación instantánea METAR según tipo_registro
+relative_humidity_2m,%,Humedad relativa de la fuente correspondiente
+precipitation,mm,Precipitación de la hora precedente; ausente en reportes que no la incluyen
+pressure_msl,hPa,Presión al nivel del mar del modelo; no se rellena con presión de altímetro
+wind_speed_10m,km/h,Viento a 10 metros en modelos; viento reportado METAR convertido de nudos a km/h
+fuente,texto,Proveedor/producto de origen
+tipo_registro,categoría,"Reanálisis ERA5, índice mensual NOAA, operativo horario, METAR, pronóstico diario Open-Meteo o evento sísmico USGS."
+frecuencia,categoría,"Horaria, mensual, reporte aeroportuario, diaria o evento irregular; filtrar antes de modelar."
+id_registro,texto,Identificador único dentro de la versión; no sumar copias individuales al consolidado
+fecha,AAAA-MM-DD,"Fecha de validez diaria, del evento o etiqueta del mes según tipo_registro; el índice mensual usa el primer día como etiqueta, no una observación diaria."
+anio,año,Año del índice mensual NOAA
+mes,1–12,Mes del índice NOAA
+nino12_anomalia_c,°C,"Anomalía SST mensual Niño 1+2 de NOAA PSL, ERSST V6, referencia 1981–2010"
+estado,categoría,Solo índice: publicado o no_publicado_o_ausente; -99.99 original se guarda vacío
+consultado_utc,ISO8601 UTC,Momento de consulta; no es fecha de emisión del modelo ni de medición
+tipo_dato,categoría,En operativo: estimacion_operativa_archivada o pronostico_proveedor
+icao,código ICAO,Identificador del aeropuerto que reporta METAR
+latitud,grados WGS84,Referencia de la ciudad del proyecto; no coordenada observada de la estación
+longitud,grados WGS84,Referencia de la ciudad del proyecto; no coordenada observada de la estación
+fecha_observacion_utc,ISO8601 UTC,Fecha de observación extraída del HTML NOAA
+presion_altimetro_hpa,hPa,Presión de altímetro METAR; variable distinta de pressure_msl
+metar,texto,Reporte aeroportuario original extraído del HTML
+edad_horas,horas,Diferencia consulta menos observación; puede revelar fecha posterior a la consulta
+vigente,lógico,Vigencia al consultar: edad entre -1 y 6 horas; no equivale a vigencia al abrir el archivo días después
+url,URL,Página HTML de origen para los reportes observados
+sha256,hexadecimal,Huella SHA256 del HTML original en esa corrida
+codigo_tiempo,código WMO,Condición meteorológica prevista del día; no es una observación confirmada.
+tmax,°C,Temperatura máxima diaria prevista por Open-Meteo.
+tmin,°C,Temperatura mínima diaria prevista por Open-Meteo.
+tmedia,°C,Temperatura media diaria prevista por Open-Meteo.
+lluvia_mm,mm/día,Acumulado diario previsto por Open-Meteo.
+prob_lluvia,%,Máxima probabilidad diaria de precipitación publicada por el proveedor; no probabilidad de inundación.
+viento_max,km/h,Máximo diario previsto de viento a 10 m.
+id,texto,Identificador original del evento USGS; las revisiones conservan el mismo ID.
+time,ISO8601 UTC,Origen temporal del evento sísmico en UTC.
+latitude,grados WGS84,Latitud del epicentro reportado por USGS.
+longitude,grados WGS84,Longitud del epicentro reportado por USGS.
+depth,km,Profundidad del foco reportada por USGS; no altitud.
+mag,magnitud,Magnitud reportada; debe interpretarse junto a magType.
+magType,texto,Tipo de magnitud reportada por USGS; no se homogeneiza automáticamente.
+place,texto,Descripción de ubicación publicada por USGS.
+status,texto,Estado de revisión del catálogo; no estado de emergencia.
+updated,ISO8601 UTC,Fecha de revisión del evento por el proveedor.
+ciudad_cercana,texto,La más cercana entre las seis referencias del proyecto; no es necesariamente la ciudad más próxima real.
+distancia_ciudad_km,km,Distancia epicentral sobre la superficie a la referencia más cercana; no mide intensidad ni daños.
