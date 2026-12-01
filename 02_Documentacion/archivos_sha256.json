@@ -1,0 +1,127 @@
+[
+  {
+    "archivo": "01_Datos/Originales/ERA5/era5_cajamarca_20150101_20261122.json",
+    "bytes": 4478979,
+    "sha256": "d0176256d981a9d93dfacaba53d9831619911a185395f82de7fa644af627479b"
+  },
+  {
+    "archivo": "01_Datos/Originales/ERA5/era5_chiclayo_20150101_20261122.json",
+    "bytes": 4544489,
+    "sha256": "9c09f86bf37594f6622b499f596972f01b03454ed4fcfae0fd463652ddf66e98"
+  },
+  {
+    "archivo": "01_Datos/Originales/ERA5/era5_lima_20150101_20261122.json",
+    "bytes": 4518729,
+    "sha256": "cb981f85f7b4b92a3991421ca73b71e4fead18be731102ba8f05c9e96ddf2d18"
+  },
+  {
+    "archivo": "01_Datos/Originales/ERA5/era5_piura_20150101_20261122.json",
+    "bytes": 4547860,
+    "sha256": "91afc5374948328fdd7eb014a13b49725f9072ab24b6d6619853038ccf4a6d67"
+  },
+  {
+    "archivo": "01_Datos/Originales/ERA5/era5_trujillo_20150101_20261122.json",
+    "bytes": 4496525,
+    "sha256": "f929474c5ecca1392b80790689f568c2a25c221211eec9a47b32d35f53e3479f"
+  },
+  {
+    "archivo": "01_Datos/Originales/ERA5/era5_tumbes_20150101_20261122.json",
+    "bytes": 4502793,
+    "sha256": "7ac11610d78298042fa3c19bcda4732e287bed9df64b998f6ecf5d8f544f6fd1"
+  },
+  {
+    "archivo": "01_Datos/Originales/NOAA/nina1.anom.data",
+    "bytes": 8296,
+    "sha256": "867f87a7e5ca96e78a75db02359f5de63851c1ef382de42880c140d57c68d397"
+  },
+  {
+    "archivo": "01_Datos/Originales/Recientes/openmeteo_operativo_snapshot.json",
+    "bytes": 90465,
+    "sha256": "a723f0bff6eaa17e5e9b8127ccf130f2c4b16e012c72a0f8f1013981b33212b5"
+  },
+  {
+    "archivo": "01_Datos/Preparados/era5_cajamarca_20150101_20261122.csv",
+    "bytes": 11381162,
+    "sha256": "cf5d603239d26035a19ac4af01f25e0262619370e2eb3bb7cc7f0c425a883e18"
+  },
+  {
+    "archivo": "01_Datos/Preparados/era5_chiclayo_20150101_20261122.csv",
+    "bytes": 11267161,
+    "sha256": "19e8f4140ee09b1b268087ca95fbb95d3cd5a9ea456cab7d2b34f8743d1d1d1d"
+  },
+  {
+    "archivo": "01_Datos/Preparados/era5_lima_20150101_20261122.csv",
+    "bytes": 10620804,
+    "sha256": "e1921a6250ee4ddb8f7a0d341aff6c77eda82621a0d0740ece69b2ff48d22611"
+  },
+  {
+    "archivo": "01_Datos/Preparados/era5_piura_20150101_20261122.csv",
+    "bytes": 10960049,
+    "sha256": "99e2d9b0d7dd6bb0596cc24aa637d55fdf170851a16d4e8b14d73452f56752bc"
+  },
+  {
+    "archivo": "01_Datos/Preparados/era5_trujillo_20150101_20261122.csv",
+    "bytes": 10601914,
+    "sha256": "beb2e5cb3a2df5dc380f65528278cad054c560f06a8784a37a20b802be2cdde5"
+  },
+  {
+    "archivo": "01_Datos/Preparados/era5_tumbes_20150101_20261122.csv",
+    "bytes": 10933106,
+    "sha256": "758b2fdddd087de976782c0a618488e86623db4c9d3f29fb0c0821b5659fc557"
+  },
+  {
+    "archivo": "01_Datos/Preparados/nino12_mensual_noaa_1948_2026.csv",
+    "bytes": 47260,
+    "sha256": "0636c088063507a64d029bd0ab446df17d9dc3357f50bc12293d01d260d1d49c"
+  },
+  {
+    "archivo": "01_Datos/Preparados/peru_clima_horario_2015_2026.csv",
+    "bytes": 65763261,
+    "sha256": "65f606332205028640f932bd438d5d1a74aaf916170494742b9cd28a0e911b7d"
+  },
+  {
+    "archivo": "01_Datos/Preparados/peru_clima_reciente_snapshot.csv",
+    "bytes": 197321,
+    "sha256": "281eb787d03379e911779ada9ff96e2ba74c5976a9baeb6b3d7fb9af458c5442"
+  },
+  {
+    "archivo": "01_Datos/Preparados/ubicaciones_peru.geojson",
+    "bytes": 1897,
+    "sha256": "934224c70f9efcdddea55e2e75ece67d33c6addf4d866c4d7e12fd5485dfde5e"
+  },
+  {
+    "archivo": "02_Documentacion/bitacora_adquisicion.csv",
+    "bytes": 1072,
+    "sha256": "2850c1ba755f10787754de09194d1f0b6abc473c224a352c917c13225f485ea4"
+  },
+  {
+    "archivo": "02_Documentacion/diccionario_datos.csv",
+    "bytes": 1309,
+    "sha256": "6494a5bd6bb34d18b7ca3e8740f353334324f9a1e2f33c894e09ed18ae5260db"
+  },
+  {
+    "archivo": "02_Documentacion/fuentes.csv",
+    "bytes": 805,
+    "sha256": "55b23ab38531cba3d40090724d4194a09e6034e7288ff6068c662c526a21a644"
+  },
+  {
+    "archivo": "02_Documentacion/inventario_complementos.json",
+    "bytes": 1021,
+    "sha256": "71f01b15100a8266ac0e757379f555bd93a974af4603904697deb505159f72bc"
+  },
+  {
+    "archivo": "02_Documentacion/inventario_descargas.json",
+    "bytes": 6646,
+    "sha256": "5cdb936163ff4bc5ea0fc1a34367a64d69daad6c7a584a44173c6cb6cf2d2cbd"
+  },
+  {
+    "archivo": "02_Documentacion/verificacion_descarga.csv",
+    "bytes": 473,
+    "sha256": "d07b8be3bd00cb1e813936e857f01570f0866df5f532e31f6a0bfe0fa0d990af"
+  },
+  {
+    "archivo": "LEEME_DATOS.md",
+    "bytes": 5700,
+    "sha256": "0effbd85ce66bfbc8afa23cdb845af6f764a85c8759477a1abbe82b0e041c9ba"
+  }
+]

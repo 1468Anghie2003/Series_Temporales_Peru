@@ -1,0 +1,21 @@
+# PERÚ TEMPORAL 2.0 | Aplicación local en R/Shiny.
+# Inicio y fuentes: LEEME_PROYECTO.md. Las salidas publicadas son versionadas.
+Sys.setenv(CLI_NO_THREAD="true")
+ROOT<-normalizePath("..",winslash="/",mustWork=TRUE)
+.libPaths(c(file.path(ROOT,"Herramientas/R_libs"),.libPaths()))
+suppressPackageStartupMessages({library(shiny);library(plotly);library(leaflet);library(DT);library(data.table);library(jsonlite);library(htmltools)})
+source(file.path(ROOT,"03_Codigo/procesos.R"),local=TRUE)
+source(file.path(ROOT,"03_Codigo/config.R"),local=TRUE,encoding="UTF-8")
+source("componentes.R",local=TRUE,encoding="UTF-8")
+options(shiny.maxRequestSize=300*1024^2)
+addResourcePath("resultados",file.path(ROOT,"04_Resultados"))
+addResourcePath("documentacion",file.path(ROOT,"02_Documentacion"))
+read_latest<-function(){fixed<-Sys.getenv("PERU_ESTADO_FIJO","");if(nzchar(fixed))return(readRDS(file.path(ROOT,fixed)));p<-file.path(ROOT,"04_Resultados/ultima_ejecucion.json");if(!file.exists(p))return(NULL);m<-read_json(p,simplifyVector=TRUE);readRDS(file.path(ROOT,m$estado))}
+hoy_peru<-function()as.Date(format(Sys.time(),"%Y-%m-%d",tz="America/Lima"))
+initial<-read_latest();if(is.null(initial))stop("Primero ejecutar EJECUTAR_ANALISIS.bat")
+phase_meta<-fromJSON("fases.json",simplifyVector=FALSE)
+phase_names<-setNames(vapply(phase_meta,function(z)z$titulo,character(1)),vapply(phase_meta,function(z)z$fase,character(1)))
+cities<-c("Tumbes","Piura","Chiclayo","Trujillo","Lima","Cajamarca")
+source("vistas.R",local=TRUE,encoding="UTF-8")
+source("coordinador.R",local=TRUE,encoding="UTF-8")
+shinyApp(ui,server)

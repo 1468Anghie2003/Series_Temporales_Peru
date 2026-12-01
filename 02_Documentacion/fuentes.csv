@@ -1,0 +1,7 @@
+﻿id,fuente,url,uso,estado
+S01,Open-Meteo ERA5,https://open-meteo.com/en/docs/historical-weather-api,Historico horario de seis ubicaciones,descargado_y_validado
+S02,NOAA PSL NINO12,https://psl.noaa.gov/data/correlation/nina1.anom.data,Indice mensual Nino 1+2,descargado_y_validado
+S03,Open-Meteo Forecast,https://open-meteo.com/en/docs,Snapshot reciente y pronostico operativo,descargado_separado_del_historico
+S04,SENAMHI estaciones,https://www.senamhi.gob.pe/?p=estaciones,Candidato a scraping y contraste observacional,pendiente_sin_serie_descargada
+S05,ENFEN,https://enfen.imarpe.gob.pe/,Comunicados oficiales y contexto; no prueba causal,pendiente_sin_scraping_implementado
+S06,DHN avisos,https://www.dhn.mil.pe/portal/,Solo contexto de oleaje si se incorpora,pendiente_fuera_del_objetivo_climatico

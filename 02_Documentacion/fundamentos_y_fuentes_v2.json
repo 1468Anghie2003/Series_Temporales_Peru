@@ -1,0 +1,35 @@
+{
+  "verificado_utc": "2026-11-30T17:11:14.380Z",
+  "referencias": [
+    {
+      "tema": "Pronóstico sísmico",
+      "titulo": "Can you predict earthquakes?",
+      "url": "https://www.usgs.gov/faqs/can-you-predict-earthquakes",
+      "institucion": "USGS"
+    },
+    {
+      "tema": "Clima y sismos",
+      "titulo": "Is there earthquake weather?",
+      "url": "https://www.usgs.gov/faqs/there-earthquake-weather",
+      "institucion": "USGS"
+    },
+    {
+      "tema": "Catálogo sísmico",
+      "titulo": "FDSN Event Web Service",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "institucion": "USGS"
+    },
+    {
+      "tema": "Variables meteorológicas",
+      "titulo": "Weather Forecast API",
+      "url": "https://open-meteo.com/en/docs",
+      "institucion": "Open-Meteo"
+    },
+    {
+      "tema": "Contraste histórico",
+      "titulo": "Boletín climático nacional marzo 2023",
+      "url": "https://www.gob.pe/institucion/senamhi/informes-publicaciones/4112500-boletin-climatico-nacional-marzo-2023",
+      "institucion": "SENAMHI"
+    }
+  ]
+}

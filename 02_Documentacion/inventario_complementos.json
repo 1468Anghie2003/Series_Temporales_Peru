@@ -1,0 +1,20 @@
+{
+  "consultado_utc": "2026-11-30T02:14:06.478Z",
+  "noaa": {
+    "url": "https://psl.noaa.gov/data/correlation/nina1.anom.data",
+    "sha256": "867f87a7e5ca96e78a75db02359f5de63851c1ef382de42880c140d57c68d397",
+    "bytes": 8296,
+    "meses": 948,
+    "publicados": 946,
+    "ultimo_publicado": "2026-10-01"
+  },
+  "recientes": {
+    "url": "https://api.open-meteo.com/v1/forecast?latitude=-3.5669%2C-5.1945%2C-6.7714%2C-8.1116%2C-12.0464%2C-7.1617&longitude=-80.4515%2C-80.6328%2C-79.8409%2C-79.0287%2C-77.0428%2C-78.5128&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cpressure_msl%2Cwind_speed_10m&past_days=7&forecast_days=7&timezone=America%2FLima",
+    "sha256": "a723f0bff6eaa17e5e9b8127ccf130f2c4b16e012c72a0f8f1013981b33212b5",
+    "bytes": 90465,
+    "registros": 2016,
+    "inicio": "2026-11-22T00:00",
+    "fin": "2026-12-05T23:00",
+    "advertencia": "Mezcla estimaciones operativas archivadas y pronosticos; no representa sensores ni ERA5. Fecha de emision de corrida no identificada."
+  }
+}

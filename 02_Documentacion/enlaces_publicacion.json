@@ -1,0 +1,7 @@
+{
+  "repositorio": "https://github.com/1468Anghie2003/Series_Temporales_Peru",
+  "dashboard": "https://1468Anghie2003.github.io/Series_Temporales_Peru/",
+  "estado": "Dashboard publicado y verificado; 90 figuras accesibles",
+  "carpeta_publicable": "docs",
+  "workflow": ".github/workflows/pages.yml"
+}

@@ -1,0 +1,1123 @@
+{
+  "documento": "C:\\Users\\HP\\Desktop\\SeriesTiempo\\09_Informe\\Informe_Series_Temporales_Peru_Angela_Mamani.docx",
+  "run": "RUN_20261130_185146_12052",
+  "figuras_analiticas": 90,
+  "capturas": 63,
+  "figuras_totales": 153,
+  "tablas": 32,
+  "figuras": [
+    {
+      "numero": 1,
+      "id": "P01",
+      "titulo": "F01 objetivo entradas proceso y salidas",
+      "marcador": "fig_P01"
+    },
+    {
+      "numero": 2,
+      "id": "F01-01",
+      "titulo": "Volumen por ubicación",
+      "marcador": "fig_F01_01"
+    },
+    {
+      "numero": 3,
+      "id": "F01-02",
+      "titulo": "Cobertura temporal",
+      "marcador": "fig_F01_02"
+    },
+    {
+      "numero": 4,
+      "id": "F01-03",
+      "titulo": "Disponibilidad por variable",
+      "marcador": "fig_F01_03"
+    },
+    {
+      "numero": 5,
+      "id": "F01-04",
+      "titulo": "Fuentes con frecuencias distintas",
+      "marcador": "fig_F01_04"
+    },
+    {
+      "numero": 6,
+      "id": "F01-05",
+      "titulo": "Registros por año",
+      "marcador": "fig_F01_05"
+    },
+    {
+      "numero": 7,
+      "id": "F01-06",
+      "titulo": "Primera semana de cobertura",
+      "marcador": "fig_F01_06"
+    },
+    {
+      "numero": 8,
+      "id": "F01-07",
+      "titulo": "Ubicaciones de referencia",
+      "marcador": "fig_F01_07"
+    },
+    {
+      "numero": 9,
+      "id": "F01-08",
+      "titulo": "Contrato de cinco variables",
+      "marcador": "fig_F01_08"
+    },
+    {
+      "numero": 10,
+      "id": "F01-09",
+      "titulo": "Índice Niño 1+2 completo",
+      "marcador": "fig_F01_09"
+    },
+    {
+      "numero": 11,
+      "id": "F01-10",
+      "titulo": "Tamaño de las entradas",
+      "marcador": "fig_F01_10"
+    },
+    {
+      "numero": 12,
+      "id": "P02",
+      "titulo": "F02 objetivo entradas proceso y salidas",
+      "marcador": "fig_P02"
+    },
+    {
+      "numero": 13,
+      "id": "F02-01",
+      "titulo": "Valores ausentes originales",
+      "marcador": "fig_F02_01"
+    },
+    {
+      "numero": 14,
+      "id": "F02-02",
+      "titulo": "Saltos de la secuencia horaria",
+      "marcador": "fig_F02_02"
+    },
+    {
+      "numero": 15,
+      "id": "F02-03",
+      "titulo": "Duplicados por clave",
+      "marcador": "fig_F02_03"
+    },
+    {
+      "numero": 16,
+      "id": "F02-04",
+      "titulo": "Días completos",
+      "marcador": "fig_F02_04"
+    },
+    {
+      "numero": 17,
+      "id": "F02-05",
+      "titulo": "Rango térmico conservado",
+      "marcador": "fig_F02_05"
+    },
+    {
+      "numero": 18,
+      "id": "F02-06",
+      "titulo": "Lluvia horaria positiva",
+      "marcador": "fig_F02_06"
+    },
+    {
+      "numero": 19,
+      "id": "F02-07",
+      "titulo": "Humedad y límites físicos",
+      "marcador": "fig_F02_07"
+    },
+    {
+      "numero": 20,
+      "id": "F02-08",
+      "titulo": "Presión reducida al mar",
+      "marcador": "fig_F02_08"
+    },
+    {
+      "numero": 21,
+      "id": "F02-09",
+      "titulo": "Distribución del viento",
+      "marcador": "fig_F02_09"
+    },
+    {
+      "numero": 22,
+      "id": "F02-10",
+      "titulo": "Resultado de la agregación",
+      "marcador": "fig_F02_10"
+    },
+    {
+      "numero": 23,
+      "id": "P03",
+      "titulo": "F03 objetivo entradas proceso y salidas",
+      "marcador": "fig_P03"
+    },
+    {
+      "numero": 24,
+      "id": "F03-01",
+      "titulo": "Temperatura diaria",
+      "marcador": "fig_F03_01"
+    },
+    {
+      "numero": 25,
+      "id": "F03-02",
+      "titulo": "Precipitación diaria",
+      "marcador": "fig_F03_02"
+    },
+    {
+      "numero": 26,
+      "id": "F03-03",
+      "titulo": "Temporadas térmicas",
+      "marcador": "fig_F03_03"
+    },
+    {
+      "numero": 27,
+      "id": "F03-04",
+      "titulo": "Ciclo mensual de lluvia",
+      "marcador": "fig_F03_04"
+    },
+    {
+      "numero": 28,
+      "id": "F03-05",
+      "titulo": "Calendario térmico",
+      "marcador": "fig_F03_05"
+    },
+    {
+      "numero": 29,
+      "id": "F03-06",
+      "titulo": "Asimetría de la precipitación",
+      "marcador": "fig_F03_06"
+    },
+    {
+      "numero": 30,
+      "id": "F03-07",
+      "titulo": "Ciclo térmico horario",
+      "marcador": "fig_F03_07"
+    },
+    {
+      "numero": 31,
+      "id": "F03-08",
+      "titulo": "Frecuencia de días lluviosos",
+      "marcador": "fig_F03_08"
+    },
+    {
+      "numero": 32,
+      "id": "F03-09",
+      "titulo": "Veinte días con mayor lluvia",
+      "marcador": "fig_F03_09"
+    },
+    {
+      "numero": 33,
+      "id": "F03-10",
+      "titulo": "Clima mensual multivariable",
+      "marcador": "fig_F03_10"
+    },
+    {
+      "numero": 34,
+      "id": "P04",
+      "titulo": "F04 objetivo entradas proceso y salidas",
+      "marcador": "fig_P04"
+    },
+    {
+      "numero": 35,
+      "id": "F04-01",
+      "titulo": "STL Piura: original",
+      "marcador": "fig_F04_01"
+    },
+    {
+      "numero": 36,
+      "id": "F04-02",
+      "titulo": "STL Piura: tendencia",
+      "marcador": "fig_F04_02"
+    },
+    {
+      "numero": 37,
+      "id": "F04-03",
+      "titulo": "STL Piura: estacional",
+      "marcador": "fig_F04_03"
+    },
+    {
+      "numero": 38,
+      "id": "F04-04",
+      "titulo": "STL Piura: residuo",
+      "marcador": "fig_F04_04"
+    },
+    {
+      "numero": 39,
+      "id": "F04-05",
+      "titulo": "Autocorrelación del residuo",
+      "marcador": "fig_F04_05"
+    },
+    {
+      "numero": 40,
+      "id": "F04-06",
+      "titulo": "Autocorrelación parcial",
+      "marcador": "fig_F04_06"
+    },
+    {
+      "numero": 41,
+      "id": "F04-07",
+      "titulo": "Temperatura y Niño 1+2 rezagado",
+      "marcador": "fig_F04_07"
+    },
+    {
+      "numero": 42,
+      "id": "F04-08",
+      "titulo": "Lluvia y Niño 1+2 rezagado",
+      "marcador": "fig_F04_08"
+    },
+    {
+      "numero": 43,
+      "id": "F04-09",
+      "titulo": "Anomalías de lluvia y SST",
+      "marcador": "fig_F04_09"
+    },
+    {
+      "numero": 44,
+      "id": "F04-10",
+      "titulo": "Contexto oceánico de calibración",
+      "marcador": "fig_F04_10"
+    },
+    {
+      "numero": 45,
+      "id": "P05",
+      "titulo": "F05 objetivo entradas proceso y salidas",
+      "marcador": "fig_P05"
+    },
+    {
+      "numero": 46,
+      "id": "F05-01",
+      "titulo": "Temperatura fuera de referencia",
+      "marcador": "fig_F05_01"
+    },
+    {
+      "numero": 47,
+      "id": "F05-02",
+      "titulo": "Distribución del residuo robusto",
+      "marcador": "fig_F05_02"
+    },
+    {
+      "numero": 48,
+      "id": "F05-03",
+      "titulo": "Anomalías térmicas por ubicación",
+      "marcador": "fig_F05_03"
+    },
+    {
+      "numero": 49,
+      "id": "F05-04",
+      "titulo": "Lluvias extremas respecto del pasado",
+      "marcador": "fig_F05_04"
+    },
+    {
+      "numero": 50,
+      "id": "F05-05",
+      "titulo": "Calendario de anomalías",
+      "marcador": "fig_F05_05"
+    },
+    {
+      "numero": 51,
+      "id": "F05-06",
+      "titulo": "Umbral pluviométrico de Piura",
+      "marcador": "fig_F05_06"
+    },
+    {
+      "numero": 52,
+      "id": "F05-07",
+      "titulo": "Observado en reanálisis frente a referencia",
+      "marcador": "fig_F05_07"
+    },
+    {
+      "numero": 53,
+      "id": "F05-08",
+      "titulo": "Coincidencia de señales",
+      "marcador": "fig_F05_08"
+    },
+    {
+      "numero": 54,
+      "id": "F05-09",
+      "titulo": "Mayores desviaciones térmicas",
+      "marcador": "fig_F05_09"
+    },
+    {
+      "numero": 55,
+      "id": "F05-10",
+      "titulo": "Estacionalidad de las señales térmicas",
+      "marcador": "fig_F05_10"
+    },
+    {
+      "numero": 56,
+      "id": "P06",
+      "titulo": "F06 objetivo entradas proceso y salidas",
+      "marcador": "fig_P06"
+    },
+    {
+      "numero": 57,
+      "id": "F06-01",
+      "titulo": "Selección por MAE de validación",
+      "marcador": "fig_F06_01"
+    },
+    {
+      "numero": 58,
+      "id": "F06-02",
+      "titulo": "Prueba final reservada",
+      "marcador": "fig_F06_02"
+    },
+    {
+      "numero": 59,
+      "id": "F06-03",
+      "titulo": "RMSE por ciudad y variable",
+      "marcador": "fig_F06_03"
+    },
+    {
+      "numero": 60,
+      "id": "F06-04",
+      "titulo": "Error según horizonte",
+      "marcador": "fig_F06_04"
+    },
+    {
+      "numero": 61,
+      "id": "F06-05",
+      "titulo": "Piura: temperatura de prueba",
+      "marcador": "fig_F06_05"
+    },
+    {
+      "numero": 62,
+      "id": "F06-06",
+      "titulo": "Piura: lluvia de prueba",
+      "marcador": "fig_F06_06"
+    },
+    {
+      "numero": 63,
+      "id": "F06-07",
+      "titulo": "Calibración de valores puntuales",
+      "marcador": "fig_F06_07"
+    },
+    {
+      "numero": 64,
+      "id": "F06-08",
+      "titulo": "Errores de validación",
+      "marcador": "fig_F06_08"
+    },
+    {
+      "numero": 65,
+      "id": "F06-09",
+      "titulo": "Sesgo en prueba",
+      "marcador": "fig_F06_09"
+    },
+    {
+      "numero": 66,
+      "id": "F06-10",
+      "titulo": "Métodos seleccionados",
+      "marcador": "fig_F06_10"
+    },
+    {
+      "numero": 67,
+      "id": "P07",
+      "titulo": "F07 objetivo entradas proceso y salidas",
+      "marcador": "fig_P07"
+    },
+    {
+      "numero": 68,
+      "id": "F07-01",
+      "titulo": "Temperatura extraída del HTML",
+      "marcador": "fig_F07_01"
+    },
+    {
+      "numero": 69,
+      "id": "F07-02",
+      "titulo": "Humedad del reporte HTML",
+      "marcador": "fig_F07_02"
+    },
+    {
+      "numero": 70,
+      "id": "F07-03",
+      "titulo": "Antigüedad del reporte",
+      "marcador": "fig_F07_03"
+    },
+    {
+      "numero": 71,
+      "id": "F07-04",
+      "titulo": "Snapshot operativo de Piura",
+      "marcador": "fig_F07_04"
+    },
+    {
+      "numero": 72,
+      "id": "F07-05",
+      "titulo": "Lluvia operativa horaria",
+      "marcador": "fig_F07_05"
+    },
+    {
+      "numero": 73,
+      "id": "F07-06",
+      "titulo": "Pronóstico académico de temperatura",
+      "marcador": "fig_F07_06"
+    },
+    {
+      "numero": 74,
+      "id": "F07-07",
+      "titulo": "Pronóstico académico de lluvia",
+      "marcador": "fig_F07_07"
+    },
+    {
+      "numero": 75,
+      "id": "F07-08",
+      "titulo": "Banda empírica de temperatura",
+      "marcador": "fig_F07_08"
+    },
+    {
+      "numero": 76,
+      "id": "F07-09",
+      "titulo": "Siete días de lluvia y referencia histórica",
+      "marcador": "fig_F07_09"
+    },
+    {
+      "numero": 77,
+      "id": "F07-10",
+      "titulo": "Estado real de las extracciones",
+      "marcador": "fig_F07_10"
+    },
+    {
+      "numero": 78,
+      "id": "P08",
+      "titulo": "F08 objetivo entradas proceso y salidas",
+      "marcador": "fig_P08"
+    },
+    {
+      "numero": 79,
+      "id": "F08-01",
+      "titulo": "Actividad sísmica mensual",
+      "marcador": "fig_F08_01"
+    },
+    {
+      "numero": 80,
+      "id": "F08-02",
+      "titulo": "Ventanas móviles de actividad",
+      "marcador": "fig_F08_02"
+    },
+    {
+      "numero": 81,
+      "id": "F08-03",
+      "titulo": "Distribución de magnitudes reportadas",
+      "marcador": "fig_F08_03"
+    },
+    {
+      "numero": 82,
+      "id": "F08-04",
+      "titulo": "La profundidad cambia la lectura",
+      "marcador": "fig_F08_04"
+    },
+    {
+      "numero": 83,
+      "id": "F08-05",
+      "titulo": "Magnitud y profundidad",
+      "marcador": "fig_F08_05"
+    },
+    {
+      "numero": 84,
+      "id": "F08-06",
+      "titulo": "Epicentros y territorio",
+      "marcador": "fig_F08_06"
+    },
+    {
+      "numero": 85,
+      "id": "F08-07",
+      "titulo": "Eventos cercanos a las ciudades",
+      "marcador": "fig_F08_07"
+    },
+    {
+      "numero": 86,
+      "id": "F08-08",
+      "titulo": "Máxima magnitud de cada año",
+      "marcador": "fig_F08_08"
+    },
+    {
+      "numero": 87,
+      "id": "F08-09",
+      "titulo": "Tiempo entre eventos",
+      "marcador": "fig_F08_09"
+    },
+    {
+      "numero": 88,
+      "id": "F08-10",
+      "titulo": "Calendario de actividad reportada",
+      "marcador": "fig_F08_10"
+    },
+    {
+      "numero": 89,
+      "id": "P09",
+      "titulo": "F09 objetivo entradas proceso y salidas",
+      "marcador": "fig_P09"
+    },
+    {
+      "numero": 90,
+      "id": "F09-01",
+      "titulo": "Figuras producidas antes del cierre",
+      "marcador": "fig_F09_01"
+    },
+    {
+      "numero": 91,
+      "id": "F09-02",
+      "titulo": "Trazabilidad de pasos",
+      "marcador": "fig_F09_02"
+    },
+    {
+      "numero": 92,
+      "id": "F09-03",
+      "titulo": "Estados de ejecución",
+      "marcador": "fig_F09_03"
+    },
+    {
+      "numero": 93,
+      "id": "F09-04",
+      "titulo": "Origen de las consultas en línea",
+      "marcador": "fig_F09_04"
+    },
+    {
+      "numero": 94,
+      "id": "F09-05",
+      "titulo": "Tamaños de archivos versionados",
+      "marcador": "fig_F09_05"
+    },
+    {
+      "numero": 95,
+      "id": "F09-06",
+      "titulo": "Modelos finales por objetivo",
+      "marcador": "fig_F09_06"
+    },
+    {
+      "numero": 96,
+      "id": "F09-07",
+      "titulo": "Composición del CSV unificado",
+      "marcador": "fig_F09_07"
+    },
+    {
+      "numero": 97,
+      "id": "F09-08",
+      "titulo": "Evaluaciones en prueba",
+      "marcador": "fig_F09_08"
+    },
+    {
+      "numero": 98,
+      "id": "F09-09",
+      "titulo": "Señales para investigar",
+      "marcador": "fig_F09_09"
+    },
+    {
+      "numero": 99,
+      "id": "F09-10",
+      "titulo": "Cadena de evidencia",
+      "marcador": "fig_F09_10"
+    },
+    {
+      "numero": 100,
+      "id": "I01-01",
+      "titulo": "Inicio y objetivo del proyecto parte 1",
+      "marcador": "fig_I01_01"
+    },
+    {
+      "numero": 101,
+      "id": "I01-02",
+      "titulo": "Inicio y objetivo del proyecto parte 2",
+      "marcador": "fig_I01_02"
+    },
+    {
+      "numero": 102,
+      "id": "I01-03",
+      "titulo": "Inicio y objetivo del proyecto parte 3",
+      "marcador": "fig_I01_03"
+    },
+    {
+      "numero": 103,
+      "id": "I01-04",
+      "titulo": "Inicio y objetivo del proyecto parte 4",
+      "marcador": "fig_I01_04"
+    },
+    {
+      "numero": 104,
+      "id": "I02-01",
+      "titulo": "Mapa de lluvia prevista y explorador histórico parte 1",
+      "marcador": "fig_I02_01"
+    },
+    {
+      "numero": 105,
+      "id": "I02-02",
+      "titulo": "Mapa de lluvia prevista y explorador histórico parte 2",
+      "marcador": "fig_I02_02"
+    },
+    {
+      "numero": 106,
+      "id": "I02-03",
+      "titulo": "Mapa de lluvia prevista y explorador histórico parte 3",
+      "marcador": "fig_I02_03"
+    },
+    {
+      "numero": 107,
+      "id": "I03-01",
+      "titulo": "Asociaciones con Niño 1+2 parte 1",
+      "marcador": "fig_I03_01"
+    },
+    {
+      "numero": 108,
+      "id": "I03-02",
+      "titulo": "Asociaciones con Niño 1+2 parte 2",
+      "marcador": "fig_I03_02"
+    },
+    {
+      "numero": 109,
+      "id": "I03-03",
+      "titulo": "Asociaciones con Niño 1+2 parte 3",
+      "marcador": "fig_I03_03"
+    },
+    {
+      "numero": 110,
+      "id": "I04-01",
+      "titulo": "Nueve fases y sus evidencias parte 1",
+      "marcador": "fig_I04_01"
+    },
+    {
+      "numero": 111,
+      "id": "I04-02",
+      "titulo": "Nueve fases y sus evidencias parte 2",
+      "marcador": "fig_I04_02"
+    },
+    {
+      "numero": 112,
+      "id": "I04-03",
+      "titulo": "Nueve fases y sus evidencias parte 3",
+      "marcador": "fig_I04_03"
+    },
+    {
+      "numero": 113,
+      "id": "I04-04",
+      "titulo": "Nueve fases y sus evidencias parte 4",
+      "marcador": "fig_I04_04"
+    },
+    {
+      "numero": 114,
+      "id": "I05-01",
+      "titulo": "Laboratorio de transformación de datos parte 1",
+      "marcador": "fig_I05_01"
+    },
+    {
+      "numero": 115,
+      "id": "I05-02",
+      "titulo": "Laboratorio de transformación de datos parte 2",
+      "marcador": "fig_I05_02"
+    },
+    {
+      "numero": 116,
+      "id": "I06-01",
+      "titulo": "Pronóstico diario e intervalos parte 1",
+      "marcador": "fig_I06_01"
+    },
+    {
+      "numero": 117,
+      "id": "I06-02",
+      "titulo": "Pronóstico diario e intervalos parte 2",
+      "marcador": "fig_I06_02"
+    },
+    {
+      "numero": 118,
+      "id": "I06-03",
+      "titulo": "Pronóstico diario e intervalos parte 3",
+      "marcador": "fig_I06_03"
+    },
+    {
+      "numero": 119,
+      "id": "I06-04",
+      "titulo": "Pronóstico diario e intervalos parte 4",
+      "marcador": "fig_I06_04"
+    },
+    {
+      "numero": 120,
+      "id": "I07-01",
+      "titulo": "Señales históricas de extremos parte 1",
+      "marcador": "fig_I07_01"
+    },
+    {
+      "numero": 121,
+      "id": "I07-02",
+      "titulo": "Señales históricas de extremos parte 2",
+      "marcador": "fig_I07_02"
+    },
+    {
+      "numero": 122,
+      "id": "I07-03",
+      "titulo": "Señales históricas de extremos parte 3",
+      "marcador": "fig_I07_03"
+    },
+    {
+      "numero": 123,
+      "id": "I08-01",
+      "titulo": "Catálogo sísmico y cercanía geográfica parte 1",
+      "marcador": "fig_I08_01"
+    },
+    {
+      "numero": 124,
+      "id": "I08-02",
+      "titulo": "Catálogo sísmico y cercanía geográfica parte 2",
+      "marcador": "fig_I08_02"
+    },
+    {
+      "numero": 125,
+      "id": "I08-03",
+      "titulo": "Catálogo sísmico y cercanía geográfica parte 3",
+      "marcador": "fig_I08_03"
+    },
+    {
+      "numero": 126,
+      "id": "I08-04",
+      "titulo": "Catálogo sísmico y cercanía geográfica parte 4",
+      "marcador": "fig_I08_04"
+    },
+    {
+      "numero": 127,
+      "id": "I09-01",
+      "titulo": "Evaluación fuera de muestra parte 1",
+      "marcador": "fig_I09_01"
+    },
+    {
+      "numero": 128,
+      "id": "I09-02",
+      "titulo": "Evaluación fuera de muestra parte 2",
+      "marcador": "fig_I09_02"
+    },
+    {
+      "numero": 129,
+      "id": "I09-03",
+      "titulo": "Evaluación fuera de muestra parte 3",
+      "marcador": "fig_I09_03"
+    },
+    {
+      "numero": 130,
+      "id": "I09-04",
+      "titulo": "Evaluación fuera de muestra parte 4",
+      "marcador": "fig_I09_04"
+    },
+    {
+      "numero": 131,
+      "id": "I10-01",
+      "titulo": "Bitácora y versiones parte 1",
+      "marcador": "fig_I10_01"
+    },
+    {
+      "numero": 132,
+      "id": "I10-02",
+      "titulo": "Bitácora y versiones parte 2",
+      "marcador": "fig_I10_02"
+    },
+    {
+      "numero": 133,
+      "id": "I10-03",
+      "titulo": "Bitácora y versiones parte 3",
+      "marcador": "fig_I10_03"
+    },
+    {
+      "numero": 134,
+      "id": "I11-01",
+      "titulo": "Dataset completo y diccionario parte 1",
+      "marcador": "fig_I11_01"
+    },
+    {
+      "numero": 135,
+      "id": "I11-02",
+      "titulo": "Dataset completo y diccionario parte 2",
+      "marcador": "fig_I11_02"
+    },
+    {
+      "numero": 136,
+      "id": "I11-03",
+      "titulo": "Dataset completo y diccionario parte 3",
+      "marcador": "fig_I11_03"
+    },
+    {
+      "numero": 137,
+      "id": "I11-04",
+      "titulo": "Dataset completo y diccionario parte 4",
+      "marcador": "fig_I11_04"
+    },
+    {
+      "numero": 138,
+      "id": "I12-01",
+      "titulo": "Conclusiones sustentadas en evidencia parte 1",
+      "marcador": "fig_I12_01"
+    },
+    {
+      "numero": 139,
+      "id": "I12-02",
+      "titulo": "Conclusiones sustentadas en evidencia parte 2",
+      "marcador": "fig_I12_02"
+    },
+    {
+      "numero": 140,
+      "id": "I12-03",
+      "titulo": "Conclusiones sustentadas en evidencia parte 3",
+      "marcador": "fig_I12_03"
+    },
+    {
+      "numero": 141,
+      "id": "L01",
+      "titulo": "Laboratorio etapa 1 con temperatura de Cajamarca",
+      "marcador": "fig_L01"
+    },
+    {
+      "numero": 142,
+      "id": "L02",
+      "titulo": "Laboratorio etapa 2 con temperatura de Cajamarca",
+      "marcador": "fig_L02"
+    },
+    {
+      "numero": 143,
+      "id": "L03",
+      "titulo": "Laboratorio etapa 3 con temperatura de Cajamarca",
+      "marcador": "fig_L03"
+    },
+    {
+      "numero": 144,
+      "id": "L04",
+      "titulo": "Laboratorio etapa 4 con temperatura de Cajamarca",
+      "marcador": "fig_L04"
+    },
+    {
+      "numero": 145,
+      "id": "L05",
+      "titulo": "Laboratorio etapa 5 con temperatura de Cajamarca",
+      "marcador": "fig_L05"
+    },
+    {
+      "numero": 146,
+      "id": "L06",
+      "titulo": "Laboratorio etapa 6 con temperatura de Cajamarca",
+      "marcador": "fig_L06"
+    },
+    {
+      "numero": 147,
+      "id": "L07",
+      "titulo": "Laboratorio etapa 7 con temperatura de Cajamarca",
+      "marcador": "fig_L07"
+    },
+    {
+      "numero": 148,
+      "id": "L08",
+      "titulo": "Laboratorio etapa 8 con temperatura de Cajamarca",
+      "marcador": "fig_L08"
+    },
+    {
+      "numero": 149,
+      "id": "X01",
+      "titulo": "Mapa interactivo y ficha de temperatura de Cajamarca",
+      "marcador": "fig_X01"
+    },
+    {
+      "numero": 150,
+      "id": "X02",
+      "titulo": "Contraste de temperatura académica y previsión externa",
+      "marcador": "fig_X02"
+    },
+    {
+      "numero": 151,
+      "id": "X03",
+      "titulo": "Script principal y explicación de secciones de F06",
+      "marcador": "fig_X03"
+    },
+    {
+      "numero": 152,
+      "id": "W01",
+      "titulo": "Inicio de la versión web estática preparada para GitHub Pages",
+      "marcador": "fig_W01"
+    },
+    {
+      "numero": 153,
+      "id": "W02",
+      "titulo": "Consultas reales de APIs registradas en el navegador",
+      "marcador": "fig_W02"
+    }
+  ],
+  "registro_tablas": [
+    {
+      "numero": 1,
+      "id": "1",
+      "titulo": "Productos y criterios de verificación",
+      "marcador": "tab_1"
+    },
+    {
+      "numero": 2,
+      "id": "2",
+      "titulo": "Ubicaciones de consulta y aeropuertos asociados",
+      "marcador": "tab_2"
+    },
+    {
+      "numero": 3,
+      "id": "3",
+      "titulo": "Composición del dataset completo",
+      "marcador": "tab_3"
+    },
+    {
+      "numero": 4,
+      "id": "4",
+      "titulo": "Diccionario de los 52 campos del dataset unificado",
+      "marcador": "tab_4"
+    },
+    {
+      "numero": 5,
+      "id": "5",
+      "titulo": "Fases del pipeline y artefactos de control",
+      "marcador": "tab_5"
+    },
+    {
+      "numero": 6,
+      "id": "6",
+      "titulo": "Reglas de dominio y tratamiento",
+      "marcador": "tab_6"
+    },
+    {
+      "numero": 7,
+      "id": "7",
+      "titulo": "Umbrales pluviométricos y señales por referencia",
+      "marcador": "tab_7"
+    },
+    {
+      "numero": 8,
+      "id": "8",
+      "titulo": "Métodos comparados y datos que utilizan",
+      "marcador": "tab_8"
+    },
+    {
+      "numero": 9,
+      "id": "9",
+      "titulo": "Ventanas de validación y prueba",
+      "marcador": "tab_9"
+    },
+    {
+      "numero": 10,
+      "id": "10",
+      "titulo": "Auditoría de disponibilidad y rangos del histórico",
+      "marcador": "tab_10"
+    },
+    {
+      "numero": 11,
+      "id": "11",
+      "titulo": "Continuidad del histórico por ubicación",
+      "marcador": "tab_11"
+    },
+    {
+      "numero": 12,
+      "id": "12",
+      "titulo": "Resumen diario territorial",
+      "marcador": "tab_12"
+    },
+    {
+      "numero": 13,
+      "id": "13",
+      "titulo": "Correlación contemporánea y máximo exploratorio por rezago",
+      "marcador": "tab_13"
+    },
+    {
+      "numero": 14,
+      "id": "14",
+      "titulo": "Señales de calibración y período posterior",
+      "marcador": "tab_14"
+    },
+    {
+      "numero": 15,
+      "id": "15",
+      "titulo": "Diez mayores acumulados diarios para revisión de episodios",
+      "marcador": "tab_15"
+    },
+    {
+      "numero": 16,
+      "id": "16",
+      "titulo": "Método seleccionado por objetivo y MAE de validación",
+      "marcador": "tab_16"
+    },
+    {
+      "numero": 17,
+      "id": "17",
+      "titulo": "Prueba final de los doce métodos seleccionados",
+      "marcador": "tab_17"
+    },
+    {
+      "numero": 18,
+      "id": "18",
+      "titulo": "Ventaja frente a persistencia e intervalo exploratorio",
+      "marcador": "tab_18"
+    },
+    {
+      "numero": 19,
+      "id": "19",
+      "titulo": "Ancho empírico y cobertura observada en la prueba",
+      "marcador": "tab_19"
+    },
+    {
+      "numero": 20,
+      "id": "20",
+      "titulo": "Previsión operativa diaria de las seis referencias",
+      "marcador": "tab_20"
+    },
+    {
+      "numero": 21,
+      "id": "21",
+      "titulo": "Inventario anual del catálogo regional",
+      "marcador": "tab_21"
+    },
+    {
+      "numero": 22,
+      "id": "22",
+      "titulo": "Eventos de mayor magnitud del catálogo",
+      "marcador": "tab_22"
+    },
+    {
+      "numero": 23,
+      "id": "23",
+      "titulo": "Capacidades de las dos versiones del dashboard",
+      "marcador": "tab_23"
+    },
+    {
+      "numero": 24,
+      "id": "24",
+      "titulo": "Comprobaciones realizadas y evidencia",
+      "marcador": "tab_24"
+    },
+    {
+      "numero": 25,
+      "id": "25",
+      "titulo": "Ubicación y uso de los componentes del proyecto",
+      "marcador": "tab_25"
+    },
+    {
+      "numero": 26,
+      "id": "26",
+      "titulo": "Diagnóstico de incidencias y acción",
+      "marcador": "tab_26"
+    },
+    {
+      "numero": 27,
+      "id": "27",
+      "titulo": "Consultas preservadas del corte documentado",
+      "marcador": "tab_27"
+    },
+    {
+      "numero": 28,
+      "id": "28",
+      "titulo": "Historial de ejecuciones de análisis",
+      "marcador": "tab_28"
+    },
+    {
+      "numero": 29,
+      "id": "29",
+      "titulo": "Hojas presentes en la bitácora maestra",
+      "marcador": "tab_29"
+    },
+    {
+      "numero": 30,
+      "id": "30",
+      "titulo": "Las 192 evaluaciones temporales",
+      "marcador": "tab_30"
+    },
+    {
+      "numero": 31,
+      "id": "31",
+      "titulo": "Trazabilidad de todas las figuras del informe",
+      "marcador": "tab_31"
+    },
+    {
+      "numero": 32,
+      "id": "32",
+      "titulo": "Parámetros observados en modelos guardados",
+      "marcador": "tab_32"
+    }
+  ],
+  "palabras_aproximadas": 31666
+}

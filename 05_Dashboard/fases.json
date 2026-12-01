@@ -1,0 +1,362 @@
+[
+  {
+    "fase": "F01",
+    "titulo": "Integración de las fuentes de datos",
+    "objetivo": "Construir una base reproducible sin confundir horas de clima, meses oceánicos y eventos sísmicos.",
+    "pregunta": "¿Qué datos tenemos y qué representa cada fila?",
+    "teoria": "Integración de datos, claves compuestas y procedencia. Unir archivos no convierte sus frecuencias en equivalentes.",
+    "metodos": [
+      "Lectura íntegra",
+      "Contrato de datos",
+      "SHA256",
+      "Unión por tipo de registro"
+    ],
+    "entrada": "Seis históricos horarios ERA5 · índice mensual Niño 1+2 · originales y manifiestos.",
+    "proceso": "Se comprueba el esquema y se asigna un identificador a cada observación. Se conserva el origen y la frecuencia de cada fuente.",
+    "salida": "Dataset_Completo_Peru.csv · metadata JSON · versiones.csv · F01-01…10.",
+    "script": "03_Codigo/fases/F01_adquisicion.R",
+    "sections": [
+      [
+        "1. Lectura y claves",
+        "fase_01 <-",
+        "Lee todas las filas horarias y convierte las fechas usando la hora de Perú.",
+        "El mismo instante debe identificarse una sola vez por ubicación.",
+        "Se esperan 625.536 registros ERA5, sin reducir el histórico."
+      ],
+      [
+        "2. Inventario y versiones",
+        "files<-",
+        "Calcula tamaños y huellas SHA256 de entradas y código.",
+        "Permite saber exactamente qué versión produjo un resultado.",
+        "Cada archivo tiene nombre, tamaño y huella."
+      ],
+      [
+        "3. Dataset de entrega",
+        "unificar_entrega <-",
+        "Une seis tipos de registro por columnas compatibles, dejando ausentes los campos que no corresponden.",
+        "Permite entregar un CSV completo sin inventar mediciones comunes.",
+        "id_registro debe ser único; tipo_registro y frecuencia nunca se omiten."
+      ]
+    ]
+  },
+  {
+    "fase": "F02",
+    "titulo": "Auditoría de calidad y agregación diaria",
+    "objetivo": "Comprobar continuidad, duplicados y límites físicos; obtener días completos sin borrar extremos legítimos.",
+    "pregunta": "¿Podemos confiar en la estructura temporal?",
+    "teoria": "Calidad de datos, reglas de dominio y agregación temporal. Un valor inusual puede ser una señal real.",
+    "metodos": [
+      "Límites físicos",
+      "Clave ubicación–hora",
+      "24 horas por día",
+      "Sin imputación innecesaria"
+    ],
+    "entrada": "Histórico horario completo y cinco variables meteorológicas.",
+    "proceso": "Se revisan rangos, vacíos y saltos. Temperatura = media de 24 horas; lluvia = suma de 24 horas. Un día incompleto no se rellena con cero.",
+    "salida": "calidad.csv · diario.csv · controles de continuidad · F02-01…10.",
+    "script": "03_Codigo/fases/F02_limpieza.R",
+    "sections": [
+      [
+        "1. Reglas de calidad",
+        "fase_02 <-",
+        "Cuenta ausentes y valores fuera de rangos físicos.",
+        "Los controles deben preceder a cualquier imputación o eliminación.",
+        "Los resultados de calidad se guardan incluso cuando no hay errores."
+      ],
+      [
+        "2. Integridad temporal",
+        "continuidad",
+        "Busca horas duplicadas y diferencias distintas de 3.600 segundos.",
+        "Una serie regular requiere comprobar sus intervalos.",
+        "Verificar cero duplicados y cero saltos por ubicación."
+      ],
+      [
+        "3. Agregación diaria",
+        "diario",
+        "Calcula medias y acumulados únicamente con días completos.",
+        "Lluvia acumulada y temperatura media necesitan operaciones diferentes.",
+        "Cada día válido contiene exactamente 24 horas."
+      ]
+    ]
+  },
+  {
+    "fase": "F03",
+    "titulo": "Análisis exploratorio territorial",
+    "objetivo": "Comparar patrones de costa y sierra para saber dónde, cuándo y cuánto cambian las variables.",
+    "pregunta": "¿Todas las ciudades se comportan igual?",
+    "teoria": "Análisis exploratorio y estacionalidad. Las escalas de lluvia y temperatura tienen unidades distintas.",
+    "metodos": [
+      "Calendarios",
+      "Ciclos anuales",
+      "Distribuciones",
+      "Extremos preservados"
+    ],
+    "entrada": "26.064 días-ciudad completos y coordenadas de referencia.",
+    "proceso": "Se calculan perfiles mensuales, distribución de extremos, frecuencia de lluvia y contraste entre seis ubicaciones.",
+    "salida": "resumen_territorial.csv · mensual_enso.csv · F03-01…10.",
+    "script": "03_Codigo/fases/F03_exploracion.R",
+    "sections": [
+      [
+        "1. Resumen territorial",
+        "fase_03 <-",
+        "Resume lluvia, temperatura y variabilidad por ciudad.",
+        "Cada ubicación necesita una referencia propia.",
+        "Revisar unidades y duración del periodo."
+      ],
+      [
+        "2. Calendario mensual",
+        "mensual",
+        "Agrega las observaciones diarias por mes y ubicación.",
+        "Permite alinear un índice oceánico mensual sin replicarlo como si fueran nuevos datos diarios.",
+        "El último mes puede estar incompleto."
+      ],
+      [
+        "3. Evidencia gráfica",
+        "generar_figuras",
+        "Guarda diez lecturas complementarias del territorio.",
+        "Una media sola oculta extremos y diferencias estacionales.",
+        "Los IDs conectan cada gráfico con la bitácora."
+      ]
+    ]
+  },
+  {
+    "fase": "F04",
+    "titulo": "Estacionalidad y contexto ENSO",
+    "objetivo": "Estudiar el ciclo anual y la asociación del clima con el calentamiento del Pacífico oriental.",
+    "pregunta": "¿Qué relación aparece con Niño 1+2 y con cuánto rezago?",
+    "teoria": "Descomposición STL, autocorrelación y correlación rezagada. Asociación temporal no demuestra atribución causal.",
+    "metodos": [
+      "STL",
+      "ACF / PACF",
+      "Anomalías mensuales",
+      "Rezagos de 0–6 meses"
+    ],
+    "entrada": "Datos de calibración 2015–2023 e índice oceánico publicado por NOAA.",
+    "proceso": "Se retiran medias mensuales, se separan componentes de Piura y se comparan rezagos sin consultar datos futuros.",
+    "salida": "asociaciones_enso.csv · componentes STL · F04-01…10.",
+    "script": "03_Codigo/fases/F04_temporal.R",
+    "sections": [
+      [
+        "1. Descomposición",
+        "fase_04 <-",
+        "Separa tendencia, ciclo anual y residuo de la temperatura de Piura.",
+        "Un patrón repetido no equivale a una anomalía.",
+        "La descomposición usa datos hasta 2023."
+      ],
+      [
+        "2. Dependencia temporal",
+        "acf",
+        "Examina la autocorrelación después de retirar componentes suaves.",
+        "Ayuda a explicar por qué una observación puede depender de días anteriores.",
+        "ACF y PACF son diagnósticos, no evidencia causal."
+      ],
+      [
+        "3. Asociación oceánica",
+        "asociaciones",
+        "Compara anomalías climáticas y Niño 1+2 con distintos rezagos.",
+        "Retirar el calendario reduce correlaciones debidas solo a la época del año.",
+        "No usar índices todavía no publicados ni aplicar la asociación a sismos."
+      ]
+    ]
+  },
+  {
+    "fase": "F05",
+    "titulo": "Detección de anomalías y episodios",
+    "objetivo": "Detectar días y episodios térmicos o de lluvia que se apartan de la referencia histórica de cada ubicación.",
+    "pregunta": "¿Qué pasó fuera de lo habitual y durante cuántos días?",
+    "teoria": "Detección robusta y umbrales aprendidos con el pasado. Los extremos se conservan para investigar su contexto.",
+    "metodos": [
+      "Residuo / MAD",
+      "|z| > 3",
+      "Percentil 99",
+      "Episodios consecutivos"
+    ],
+    "entrada": "Series diarias y referencias 2015–2023.",
+    "proceso": "Temperatura: se compara el residuo estacional con una escala robusta. Lluvia: se exige superar P99 histórico y 1 mm. Se agrupan días consecutivos.",
+    "salida": "anomalias_diarias.csv · episodios_extremos.csv · F05-01…10.",
+    "script": "03_Codigo/fases/F05_anomalias.R",
+    "sections": [
+      [
+        "1. Referencia robusta",
+        "fase_05 <-",
+        "Ajusta un ciclo de referencia sin usar el periodo posterior a 2023.",
+        "Evita construir el umbral con los mismos extremos que después se evalúan.",
+        "La calibración termina el 31/12/2023."
+      ],
+      [
+        "2. Señales térmicas",
+        "z_robusto",
+        "Divide el residuo térmico por una desviación robusta.",
+        "La MAD reduce la influencia de extremos en la escala.",
+        "Señal si el valor absoluto supera tres."
+      ],
+      [
+        "3. Lluvia y conservación",
+        "anomalia_lluvia",
+        "Compara la lluvia con P99 y un mínimo de 1 mm.",
+        "Evita tratar una llovizna pequeña como un extremo importante por un umbral cercano a cero.",
+        "Una señal permanece en el dataset y no confirma una inundación."
+      ]
+    ]
+  },
+  {
+    "fase": "F06",
+    "titulo": "Modelos y validación temporal",
+    "objetivo": "Comparar métodos sencillos y machine learning con fechas que no participaron en su entrenamiento.",
+    "pregunta": "¿Qué modelo comete menos error en cada ciudad y variable?",
+    "teoria": "Validación con origen móvil, partición temporal y evaluación reservada. El futuro no debe entrar en los predictores.",
+    "metodos": [
+      "4 métodos",
+      "3 cortes temporales",
+      "Prueba final de 28 días",
+      "MAE / RMSE / sesgo"
+    ],
+    "entrada": "Doce series: temperatura y lluvia en seis ubicaciones.",
+    "proceso": "Se comparan persistencia semanal, referencia anual, armónicos + AR(1) y bosque recursivo. Se elige por MAE medio de validación y se evalúa una vez en prueba.",
+    "salida": "metricas.csv · predicciones_validacion.csv · modelos.rds · F06-01…10.",
+    "script": "03_Codigo/fases/F06_modelos.R",
+    "sections": [
+      [
+        "1. Predictores sin fuga",
+        "caracteristicas <-",
+        "Construye rezagos y medias móviles utilizando solo observaciones anteriores.",
+        "Un predictor que ve el valor a pronosticar produce resultados engañosos.",
+        "Las ventanas se desplazan antes de calcular el objetivo."
+      ],
+      [
+        "2. Ajuste y predicción",
+        "predecir <-",
+        "Genera horizontes recursivos sin incorporar valores reales del futuro.",
+        "Reproduce la información disponible cuando se hace un pronóstico.",
+        "La salida debe ser finita y la lluvia no negativa."
+      ],
+      [
+        "3. Comparación temporal",
+        "fase_06 <-",
+        "Ejecuta los cortes de validación y reserva el bloque final.",
+        "El ganador no se escoge mirando el error final de prueba.",
+        "Se registran método, origen, horizonte y partición en cada resultado."
+      ]
+    ]
+  },
+  {
+    "fase": "F07",
+    "titulo": "Extracción web y pronóstico actualizado",
+    "objetivo": "Actualizar observaciones mediante scraping y obtener previsiones diarias completas con su fecha y procedencia.",
+    "pregunta": "¿Qué se observó, qué se espera y cuánto podemos confiar?",
+    "teoria": "Extracción web, vigencia, separación observación–predicción e incertidumbre.",
+    "metodos": [
+      "rvest / HTML NOAA",
+      "API meteorológica",
+      "Código WMO",
+      "Umbrales históricos"
+    ],
+    "entrada": "Seis páginas HTML NOAA, pronóstico Open-Meteo y modelos académicos seleccionados.",
+    "proceso": "Se archivan originales; se extraen reportes; se actualiza el modelo académico; se consulta hoy + siete días posteriores y se compara la lluvia prevista con referencias históricas.",
+    "salida": "observaciones_html.csv · pronostico_operativo_7_dias.csv · senales_meteorologicas.csv · F07-01…10.",
+    "script": "03_Codigo/fases/F07_actualizacion.R",
+    "sections": [
+      [
+        "1. Scraping real",
+        "scraping_noaa <-",
+        "Extrae temperatura, humedad, viento y fecha del HTML de NOAA.",
+        "La lectura de una API no se presenta como si fuera scraping.",
+        "Cada reporte conserva el HTML y la antigüedad."
+      ],
+      [
+        "2. Modelo externo",
+        "actualizar_operativo <-",
+        "Consulta valores horarios recientes de un proveedor meteorológico.",
+        "Sirven para comparación operativa y no son observaciones ERA5 nuevas.",
+        "Se distinguen estimaciones archivadas y pronósticos."
+      ],
+      [
+        "3. Pronóstico académico",
+        "pronosticar_actual <-",
+        "Proyecta desde el último día ERA5 con los modelos ya seleccionados.",
+        "El origen y el horizonte explican qué información tuvo el modelo.",
+        "Las bandas provienen de errores de validación; el ajuste METAR opcional no está validado."
+      ]
+    ]
+  },
+  {
+    "fase": "F08",
+    "titulo": "Análisis de la actividad sísmica",
+    "objetivo": "Analizar eventos reportados desde 2015 y mostrar su magnitud, profundidad y distancia a las ciudades.",
+    "pregunta": "¿Qué sismos se han registrado cerca de las zonas de estudio?",
+    "teoria": "Series de eventos irregulares, ventanas móviles y distancias geodésicas. Las magnitudes y la cobertura del catálogo requieren contexto.",
+    "metodos": [
+      "USGS ComCat",
+      "IDs y revisiones",
+      "Distancia geodésica",
+      "Conteos M≥4"
+    ],
+    "entrada": "Doce archivos anuales USGS y consulta de los últimos 30 días.",
+    "proceso": "Se conservan revisiones por ID; se construyen conteos diarios con días sin reportes; se calculan distancias a seis referencias y resúmenes de magnitud y profundidad.",
+    "salida": "catalogo_sismos.csv · sismos_diarios.csv · sismos_distancia_ciudades.csv · F08-01…10.",
+    "script": "03_Codigo/fases/F08_sismos.R",
+    "sections": [
+      [
+        "1. Actualizar catálogo",
+        "fase_08 <-",
+        "Combina el histórico completo con la ventana reciente y conserva la revisión más actual de cada ID.",
+        "Un evento revisado no debe contarse dos veces.",
+        "El recuadro incluye mar y zonas de países vecinos."
+      ],
+      [
+        "2. Cercanía a ciudades",
+        "distancias<-",
+        "Calcula distancias sobre la superficie terrestre.",
+        "Permite filtrar eventos cercanos sin confundir la distancia con la intensidad sentida.",
+        "La ubicación es una referencia de ciudad, no un mapa de exposición."
+      ],
+      [
+        "3. Serie y lectura",
+        "calendario<-",
+        "Completa el calendario y calcula conteos diarios y de siete días.",
+        "Los días sin eventos reportados necesitan aparecer en la serie.",
+        "Una concentración o un periodo de calma no predicen el próximo terremoto."
+      ]
+    ]
+  },
+  {
+    "fase": "F09",
+    "titulo": "Consolidación de bitácoras y entrega",
+    "objetivo": "Hacer que cada afirmación pueda seguirse hasta un dato, una figura, un script y una ejecución.",
+    "pregunta": "¿Otra persona puede revisar y reproducir este trabajo?",
+    "teoria": "Reproducibilidad, historial acumulado y publicación de estados completos.",
+    "metodos": [
+      "Excel maestro",
+      "Versiones inmutables",
+      "Historial de fallos",
+      "IDs de figuras"
+    ],
+    "entrada": "Resultados de todas las fases, originales, métricas y huellas de código.",
+    "proceso": "Se acumulan registros, se prepara el CSV completo, se genera el Excel a colores y se publica el nuevo estado solo si el cierre termina correctamente.",
+    "salida": "Bitacora_Maestra.xlsx · estado_dashboard.rds · Dataset_Completo_Peru.csv · F09-01…10.",
+    "script": "03_Codigo/fases/F09_cierre.R",
+    "sections": [
+      [
+        "1. Acumular sin perder versiones",
+        "acumular <-",
+        "Añade registros y normaliza fechas como texto ISO.",
+        "Las fechas no deben convertirse accidentalmente en números al mezclar ejecuciones.",
+        "Cada ejecución conserva su ID y su estado final."
+      ],
+      [
+        "2. Entrega y Excel",
+        "fase_09 <-",
+        "Integra datos y genera un Excel con filtros, colores y hojas por tema.",
+        "La bitácora necesita resultados y justificaciones, además de una lista de archivos.",
+        "Se conserva una copia del Excel en la carpeta de cada ejecución."
+      ],
+      [
+        "3. Publicar estado válido",
+        "saveRDS",
+        "Guarda el estado y actualiza el puntero a la versión terminada.",
+        "Una ejecución fallida no debe reemplazar el último resultado válido.",
+        "La publicación ocurre al final; las versiones previas permanecen accesibles."
+      ]
+    ]
+  }
+]

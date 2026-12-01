@@ -1,0 +1,7 @@
+﻿id,etapa,fecha_utc,accion,resultado,justificacion,version
+ADQ-001,Preparacion,2026-11-30T02:14:06.478Z,Seleccion de fuente,"ERA5 2015-2026, seis coordenadas",Historico horario consistente y mas de tres anos,datos-v1
+ADQ-002,Descarga,2026-11-30T02:14:06.478Z,Descarga completa,625536 registros en seis JSON y CSV,Preservar originales y facilitar posterior lectura en R,datos-v1
+ADQ-003,Verificacion,2026-11-30T02:14:06.478Z,Auditoria estructural,Continuidad horaria; cero nulos en cinco variables; cero lluvia negativa,No confundir integridad con validacion observacional,datos-v1
+ADQ-004,Complemento,2026-11-30T02:14:06.478Z,Indice NOAA,948 meses; 946 publicados hasta 2026-10,Relacion temporal con Nino 1+2; faltantes explicitos,datos-v1
+ADQ-005,Complemento,2026-11-30T02:14:06.478Z,Snapshot operativo,2016 filas guardadas separadamente,No mezclar reanalisis historico y pronosticos como una sola fuente,datos-v1
+ADQ-006,Documentacion,2026-11-30T02:14:06.478Z,Diccionario y fuentes,Preparados; sin codigo ni modelos,Respetar indicacion de preparar solo datos,datos-v1
